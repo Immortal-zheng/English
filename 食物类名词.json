@@ -1,0 +1,590 @@
+[
+  {
+    "word": "alcohol",
+    "phonetic": "英式：/ˈælkəhɒl/，美式：/ˈælkəhɔːl/",
+    "meaning_zh": "n.含酒精饮料，酒",
+    "example": "Drinking alcohol and driving is very dangerous.（酒后驾车非常危险。）",
+    "length": 7
+  },
+  {
+    "word": "apple",
+    "phonetic": "/ˈæpl/",
+    "meaning_zh": "n.苹果",
+    "example": "I eat an apple every morning.（我每天早上吃一个苹果。）",
+    "length": 5
+  },
+  {
+    "word": "bacon",
+    "phonetic": "/ˈbeɪkən/",
+    "meaning_zh": "n.培根;腊肉;熏猪肉;咸猪肉",
+    "example": "I like to eat bacon for breakfast.（我早餐喜欢吃培根。）",
+    "length": 5
+  },
+  {
+    "word": "bakery",
+    "phonetic": "/ˈbeɪkəri/",
+    "meaning_zh": "n.面包房，面包店;烘烤食品;（面包、糕点等的总称）",
+    "example": "I bought some fresh croissants at the local bakery yesterday.（昨天我在当地的面包店买了一些新鲜的牛角包。）",
+    "length": 6
+  },
+  {
+    "word": "banana",
+    "phonetic": "英式 /bəˈnɑːnə/，美式 /bəˈnænə/",
+    "meaning_zh": "n.香蕉",
+    "example": "I eat a banana every morning.（我每天早上吃一根香蕉。）",
+    "length": 6
+  },
+  {
+    "word": "barbecue",
+    "phonetic": "英式 /ˈbɑːbɪkjuː/；美式 /ˈbɑːrbɪkjuː/",
+    "meaning_zh": "n.烤肉野餐",
+    "example": "We are going to have a barbecue in the park this weekend.（我们这个周末要去公园烧烤。）",
+    "length": 8
+  },
+  {
+    "word": "beef",
+    "phonetic": "/biːf/",
+    "meaning_zh": "n.牛肉",
+    "example": "I like to eat beef with potatoes.（我喜欢吃牛肉配土豆。）",
+    "length": 4
+  },
+  {
+    "word": "beer",
+    "phonetic": "英式 /bɪə(r)/，美式 /bɪr/",
+    "meaning_zh": "n.啤酒",
+    "example": "I like to drink a cold beer on hot summer days.（在炎热的夏天，我喜欢喝一杯冰啤酒。）",
+    "length": 4
+  },
+  {
+    "word": "biscuit",
+    "phonetic": "/ˈbɪskɪt/",
+    "meaning_zh": "n.饼干",
+    "example": "I had a biscuit with my tea this morning.（今天早上我喝茶的时候吃了一块饼干。）",
+    "length": 7
+  },
+  {
+    "word": "bishop",
+    "phonetic": "/ˈbɪʃəp/",
+    "meaning_zh": "n.（基督教某些教派管辖大教区的）主教;（国际象棋的）象;香甜葡萄酒",
+    "example": "The bishop delivered a speech at the local cathedral.（主教在当地大教堂发表了演讲。）",
+    "length": 6
+  },
+  {
+    "word": "bread",
+    "phonetic": "/bred/",
+    "meaning_zh": "n.面包",
+    "example": "I eat bread for breakfast every day.（我每天早餐都吃面包。）",
+    "length": 5
+  },
+  {
+    "word": "breakfast",
+    "phonetic": "英式：/ˈbrekfəst/，美式：/ˈbrekfəst/",
+    "meaning_zh": "n.早餐",
+    "example": "I usually eat breakfast at seven o'clock.（我通常七点吃早餐。）",
+    "length": 9
+  },
+  {
+    "word": "brewery",
+    "phonetic": "/ˈbruːəri/",
+    "meaning_zh": "n.酿酒厂，啤酒厂",
+    "example": "The brewery produces several types of beer.（这家啤酒厂生产几种类型的啤酒。）",
+    "length": 7
+  },
+  {
+    "word": "brunch",
+    "phonetic": "/brʌntʃ/",
+    "meaning_zh": "n.早午饭（晚早饭）",
+    "example": "We usually have brunch together on weekends.（我们通常在周末一起吃早午餐。）",
+    "length": 6
+  },
+  {
+    "word": "butter",
+    "phonetic": "/ˈbʌtə(r)/",
+    "meaning_zh": "n.黄油，奶油",
+    "example": "I spread butter on my toast every morning.（我每天早上在吐司上涂黄油。）",
+    "length": 6
+  },
+  {
+    "word": "cabbage",
+    "phonetic": "/ˈkæbɪdʒ/",
+    "meaning_zh": "n.卷心菜，洋白菜",
+    "example": "She chopped some cabbage for the stir-fry.（她切了些卷心菜用来炒菜。）",
+    "length": 7
+  },
+  {
+    "word": "cafe",
+    "phonetic": "/ˈkæfeɪ/",
+    "meaning_zh": "n.咖啡馆，小餐厅",
+    "example": "I often go to the cafe around the corner for a cup of coffee.（我经常去街角的咖啡馆喝杯咖啡。）",
+    "length": 4
+  },
+  {
+    "word": "cake",
+    "phonetic": "/keɪk/",
+    "meaning_zh": "n.蛋糕，糕点；饼",
+    "example": "I'd like a piece of cake for dessert.（我想要一块蛋糕当甜点。）",
+    "length": 4
+  },
+  {
+    "word": "can",
+    "phonetic": "/kæn/ (英式), /kæn/ (美式)",
+    "meaning_zh": "n.罐头;（用金属或塑料制作的）容器;（马口铁或其他金属制作的）食品罐头",
+    "example": "I can finish this task in an hour.（我能在一小时内完成这项任务。）",
+    "length": 3
+  },
+  {
+    "word": "candy",
+    "phonetic": "/ˈkændi/",
+    "meaning_zh": "n.糖果",
+    "example": "I love eating candy after dinner.（我喜欢晚饭后吃糖果。）",
+    "length": 5
+  },
+  {
+    "word": "carrot",
+    "phonetic": "/ˈkærət/",
+    "meaning_zh": "n.胡萝卜",
+    "example": "I often eat a carrot as a healthy snack.（我经常把一根胡萝卜当作健康零食吃。）",
+    "length": 6
+  },
+  {
+    "word": "cheese",
+    "phonetic": "英式：/tʃiːz/，美式：/tʃiːz/",
+    "meaning_zh": "n.奶酪",
+    "example": "I like to eat cheese with bread.（我喜欢把奶酪和面包一起吃。）",
+    "length": 6
+  },
+  {
+    "word": "chicken",
+    "phonetic": "/ˈtʃɪkɪn/",
+    "meaning_zh": "n.鸡；鸡肉",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "chocolate",
+    "phonetic": "英式：/ˈtʃɒklət/，美式：/ˈtʃɔːklət/",
+    "meaning_zh": "n.巧克力",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "cocoa",
+    "phonetic": "英式 /ˈkəʊkəʊ/；美式 /ˈkoʊkoʊ/",
+    "meaning_zh": "n.可可饮料;可可，可可粉;深褐色",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "coffee",
+    "phonetic": "英式：/ˈkɒfi/，美式：/ˈkɔːfi/",
+    "meaning_zh": "n.咖啡",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "coke",
+    "phonetic": "/kəʊk/（英），/koʊk/（美）",
+    "meaning_zh": "n.可口可乐",
+    "example": "Can I get a coke with my burger?",
+    "length": 4
+  },
+  {
+    "word": "cookie",
+    "phonetic": "/ˈkʊki/",
+    "meaning_zh": "n.饼干;小甜点;吸引人的年轻妇女;甜面包",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "cream",
+    "phonetic": "/kriːm/",
+    "meaning_zh": "n.奶油，乳脂",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "cuisine",
+    "phonetic": "/kwiˈziːn/",
+    "meaning_zh": "n.饭菜，佳肴",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "cup",
+    "phonetic": "/kʌp/",
+    "meaning_zh": "n.茶杯",
+    "example": "I need a cup of warm milk before going to bed.（睡觉前我需要一杯温牛奶。）",
+    "length": 3
+  },
+  {
+    "word": "dessert",
+    "phonetic": "/dɪˈzɜːt/",
+    "meaning_zh": "n.甜点",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "dinner",
+    "phonetic": "英式：/ˈdɪnə(r)/，美式：/ˈdɪnər/",
+    "meaning_zh": "n.正餐，宴会",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "egg",
+    "phonetic": "/eg/",
+    "meaning_zh": "n.蛋；卵",
+    "example": "I eat an egg for breakfast every day.（我每天早餐吃一个鸡蛋。）",
+    "length": 3
+  },
+  {
+    "word": "fish",
+    "phonetic": "/fɪʃ/",
+    "meaning_zh": "n & v\tn.鱼；鱼肉vi.钓鱼；捕鱼",
+    "example": "I like to eat fish for dinner.（我晚餐喜欢吃鱼。）",
+    "length": 4
+  },
+  {
+    "word": "food",
+    "phonetic": "/fuːd/",
+    "meaning_zh": "n.食物，食品",
+    "example": "I love eating healthy food every day.（我喜欢每天吃健康的食物。）",
+    "length": 4
+  },
+  {
+    "word": "fruit",
+    "phonetic": "/fruːt/",
+    "meaning_zh": "n.水果；果实",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "grape",
+    "phonetic": "/ɡreɪp/",
+    "meaning_zh": "n.葡萄",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "greengrocer",
+    "phonetic": "/ˈɡriːnɡrəʊsə(r)/（英式） /ˈɡriːnɡroʊsər/（美式）",
+    "meaning_zh": "n.（英）蔬菜水果商",
+    "example": "",
+    "length": 11
+  },
+  {
+    "word": "grill",
+    "phonetic": "/ɡrɪl/",
+    "meaning_zh": "n.烤架;烤肉;格板;烧烤餐馆",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "grocer",
+    "phonetic": "英式 /ˈɡrəʊsə(r)/，美式 /ˈɡroʊsər/",
+    "meaning_zh": "n.零售商人；食品店",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "ham",
+    "phonetic": "/hæm/",
+    "meaning_zh": "n.火腿",
+    "example": "I had a ham sandwich for lunch today.",
+    "length": 3
+  },
+  {
+    "word": "hamburger",
+    "phonetic": "英式 /ˈhæmbɜːɡə(r)/，美式 /ˈhæmbɜːrɡər/",
+    "meaning_zh": "n.汉堡包",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "ice-cream",
+    "phonetic": "英式：/ˈaɪskriːm/，美式：/ˈaɪskriːm/",
+    "meaning_zh": "n.冰淇淋",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "juice",
+    "phonetic": "/dʒuːs/",
+    "meaning_zh": "n.汁、液",
+    "example": "I like to drink apple juice in the afternoon.（我下午喜欢喝苹果汁。）",
+    "length": 5
+  },
+  {
+    "word": "lamb",
+    "phonetic": "英式：/læm/，美式：/læm/",
+    "meaning_zh": "n.羔羊",
+    "example": "Lamb is a popular meat for Easter dinners.",
+    "length": 4
+  },
+  {
+    "word": "lemon",
+    "phonetic": "/ˈlemən/",
+    "meaning_zh": "n & a\tn.柠檬a.柠檬色(味)的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "lemonade",
+    "phonetic": "/ˌleməˈneɪd/",
+    "meaning_zh": "n.柠檬汽水;一杯（或一瓶）柠檬饮料",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "loaf",
+    "phonetic": "英式：/ləʊf/，美式：/loʊf/",
+    "meaning_zh": "n.一个面包",
+    "example": "I bought a fresh loaf of bread this morning.",
+    "length": 4
+  },
+  {
+    "word": "lunch",
+    "phonetic": "/lʌntʃ/",
+    "meaning_zh": "n.午餐，午饭",
+    "example": "I usually have lunch at 12 o'clock.（我通常12点吃午饭。）",
+    "length": 5
+  },
+  {
+    "word": "meal",
+    "phonetic": "/miːl/",
+    "meaning_zh": "n.一餐（饭）",
+    "example": "I usually have a light meal for lunch.",
+    "length": 4
+  },
+  {
+    "word": "meat",
+    "phonetic": "/miːt/",
+    "meaning_zh": "n.（猪、牛、羊等的）肉",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "milk",
+    "phonetic": "/mɪlk/",
+    "meaning_zh": "n & v\tn.牛奶vt.挤奶",
+    "example": "I drink milk every morning.（我每天早上喝牛奶。）",
+    "length": 4
+  },
+  {
+    "word": "noodle",
+    "phonetic": "/ˈnuːdl/（英式）；/ˈnuːdl/（美式）",
+    "meaning_zh": "n.面条",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "oil",
+    "phonetic": "/ɔɪl/",
+    "meaning_zh": "n & v\tn.油",
+    "example": "",
+    "length": 3
+  },
+  {
+    "word": "onion",
+    "phonetic": "/ˈʌnjən/",
+    "meaning_zh": "n.洋葱；洋葱头",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "orange",
+    "phonetic": "英式：/ˈɒrɪndʒ/，美式：/ˈɔːrɪndʒ/",
+    "meaning_zh": "n & a\tn.橘子，橙子，橘汁a.橘色的，橙色的",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "pepper",
+    "phonetic": "英式：/ˈpepə(r)/；美式：/ˈpepər/",
+    "meaning_zh": "n.胡椒粉",
+    "example": "Could you pass me the pepper?",
+    "length": 6
+  },
+  {
+    "word": "picnic",
+    "phonetic": "/ˈpɪknɪk/",
+    "meaning_zh": "n & v\tn.野餐郊游;供野餐吃的食品;猪的肩肉;轻松的工作;vi.去野餐，参加野餐;野餐式地用餐;在户外用餐;vt.用野餐招待",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "pine",
+    "phonetic": "/paɪn/（英/美）",
+    "meaning_zh": "n.松树;松木;凤梨，菠萝;",
+    "example": "The pine trees stand tall on the mountain slope.",
+    "length": 4
+  },
+  {
+    "word": "pineapple",
+    "phonetic": "/ˈpaɪnæpl/",
+    "meaning_zh": "n.菠萝",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "pork",
+    "phonetic": "英 /pɔːk/；美 /pɔːrk/",
+    "meaning_zh": "n.猪肉",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "potato",
+    "phonetic": "英式：/pəˈteɪtəʊ/，美式：/pəˈteɪtoʊ/",
+    "meaning_zh": "n.土豆，马铃薯",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "rice",
+    "phonetic": "/raɪs/",
+    "meaning_zh": "n.稻米；米饭",
+    "example": "I eat rice every day.（我每天都吃米饭。）",
+    "length": 4
+  },
+  {
+    "word": "roll",
+    "phonetic": "/rəʊl/ (英)；/roʊl/ (美)",
+    "meaning_zh": "v & n\tv.滚动,打滚n.面包圈，小圆面包；卷状物",
+    "example": "Please roll the window down.",
+    "length": 4
+  },
+  {
+    "word": "salad",
+    "phonetic": "英式：/ˈsæləd/，美式：/ˈsæləd/",
+    "meaning_zh": "n.色拉（西餐中的一种菜）",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "salt",
+    "phonetic": "英式：/sɔːlt/，美式：/sɔlt/",
+    "meaning_zh": "n.盐",
+    "example": "She added a pinch of salt to the soup.",
+    "length": 4
+  },
+  {
+    "word": "sandwich",
+    "phonetic": "英式：/ˈsænwɪtʃ/；美式：/ˈsændwɪtʃ/",
+    "meaning_zh": "n.三明治（夹心面包片）",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "saucer",
+    "phonetic": "英式：/ˈsɔːsə(r)/，美式：/ˈsɔːsər/",
+    "meaning_zh": "n.茶杯托，茶碟;（放花盆的）垫盘（等）;浅碟形盆地;〈美〉拳击场",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "sausage",
+    "phonetic": "英式 /ˈsɒsɪdʒ/，美式 /ˈsɔːsɪdʒ/",
+    "meaning_zh": "n.香肠，腊肠;〈口〉德国人",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "soup",
+    "phonetic": "/suːp/",
+    "meaning_zh": "n.汤",
+    "example": "She made a warm bowl of soup for dinner.（她晚餐做了一碗热汤。）",
+    "length": 4
+  },
+  {
+    "word": "steak",
+    "phonetic": "/steɪk/",
+    "meaning_zh": "n.牛排，肉排，鱼排",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "strawberry",
+    "phonetic": "英式：/ˈstrɔːbəri/，美式：/ˈstrɔːberi/",
+    "meaning_zh": "n.草莓",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "sugar",
+    "phonetic": "英式 /ˈʃʊɡə(r)/，美式 /ˈʃʊɡər/",
+    "meaning_zh": "n.糖",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "supper",
+    "phonetic": "/ˈsʌpə(r)/（英式） /ˈsʌpər/（美式）",
+    "meaning_zh": "n.晚餐，晚饭",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "sweet",
+    "phonetic": "/swiːt/",
+    "meaning_zh": "n & a\tn.甜食;蜜饯;甜点;糖果;芳香a.甜的;新鲜的;可爱的;亲切的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "tea",
+    "phonetic": "英式：/tiː/，美式：/tiː/",
+    "meaning_zh": "n.茶；茶叶",
+    "example": "I drink a cup of tea every morning.（我每天早上喝一杯茶。）",
+    "length": 3
+  },
+  {
+    "word": "teapot",
+    "phonetic": "英式：/ˈtiːpɒt/，美式：/ˈtiːpɑːt/",
+    "meaning_zh": "n.茶壶",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "tomato",
+    "phonetic": "英式：/təˈmɑːtəʊ/，美式：/təˈmeɪtoʊ/",
+    "meaning_zh": "n.西红柿，番茄",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "vegetable",
+    "phonetic": "/ˈvedʒtəbl/",
+    "meaning_zh": "n.蔬菜",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "water",
+    "phonetic": "英式 /ˈwɔːtə(r)/，美式 /ˈwɔːtər/",
+    "meaning_zh": "n & v\tn.水v.浇水",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "watermelon",
+    "phonetic": "英式：/ˈwɔːtəmelən/；美式：/ˈwɔːtərmelən/",
+    "meaning_zh": "n.西瓜",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "wine",
+    "phonetic": "/waɪn/",
+    "meaning_zh": "n.酒",
+    "example": "We enjoyed a glass of red wine with our dinner.",
+    "length": 4
+  },
+  {
+    "word": "yoghurt",
+    "phonetic": "英式：/ˈjəʊɡə(r)/，美式：/ˈjoʊɡərt/",
+    "meaning_zh": "n.酸奶",
+    "example": "",
+    "length": 7
+  }
+]

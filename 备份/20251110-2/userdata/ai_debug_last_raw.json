@@ -1,0 +1,30 @@
+{
+    "choices": [
+        {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+                "content": "",
+                "reasoning_content": "\n用户让我给单词aboard做一个幽默有画面感的中文记忆技巧，还要JSON格式。首先，先想aboard的意思是“在船上\/飞机上，上车\/船\/飞机”。然后得找谐音或者联想小故事。\n\n先拆单词？a+board？board有板子、甲板的意思。或者谐音？比如“啊，抱的”？不对，再想想。比如，想象你要上飞机，看到登机口的牌子（board），然后兴奋地喊：“啊（a）！终于可以上板子（board）啦！” 不对，不够幽默。或者更生活化一点：比如你赶火车，气喘吁吁跑到车厢门口，乘务员举着小牌子（board）问你票，你一边递票一边念叨：“a（啊）！board（板子\/车厢板）！终于赶上这趟车，能aboard（上车）啦！” 或者更搞笑点：比如你去坐船，看到船舷的木板（board），突然想起单词，就对着木板喊：“a（哎）！board（木板）！我要aboard（上船）啦！” 旁边的人以为你跟木板说话，觉得你有点傻，但你记住单词了哈哈。\n\n再调整一下，让它更生动有趣。比如：“想象你赶飞机迟到，一路狂奔到登机口，看到工作人员举着的登机",
+                "role": "assistant"
+            }
+        }
+    ],
+    "created": 1762614203,
+    "id": "021762614196175ff781e266eabae48216cd9eb901c8b97fbd7de",
+    "model": "doubao-seed-1-6-251015",
+    "service_tier": "default",
+    "object": "chat.completion",
+    "usage": {
+        "completion_tokens": 300,
+        "prompt_tokens": 152,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+            "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+            "reasoning_tokens": 300
+        }
+    }
+}

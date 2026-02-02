@@ -1,0 +1,660 @@
+[
+  {
+    "word": "bag",
+    "phonetic": "/bæɡ/",
+    "meaning_zh": "n.书包；提包；袋子",
+    "example": "She is carrying a red bag.（她提着一个红色的包。）",
+    "length": 3
+  },
+  {
+    "word": "basin",
+    "phonetic": "/ˈbeɪsn/",
+    "meaning_zh": "n.水盆，脸盆",
+    "example": "I filled the basin with warm water to wash my face.（我往盆里倒了些温水洗脸。）",
+    "length": 5
+  },
+  {
+    "word": "basket",
+    "phonetic": "英式 /ˈbɑːskɪt/，美式 /ˈbæskɪt/",
+    "meaning_zh": "n.篮子",
+    "example": "I put the apples into the basket.（我把苹果放进篮子里。）",
+    "length": 6
+  },
+  {
+    "word": "bath",
+    "phonetic": "英式 /bɑːθ/，美式 /bæθ/",
+    "meaning_zh": "n.洗澡；浴室；澡盆",
+    "example": "I take a warm bath every evening to relax.",
+    "length": 4
+  },
+  {
+    "word": "bathtub",
+    "phonetic": "/ˈbɑːθtʌb/（英式）；/ˈbæθtʌb/（美式）",
+    "meaning_zh": "n.浴缸，澡盆",
+    "example": "I like to relax in a bubble-filled bathtub after a long day.（漫长的一天过后，我喜欢在充满泡泡的浴缸里放松。）",
+    "length": 7
+  },
+  {
+    "word": "battery",
+    "phonetic": "/ˈbætri/",
+    "meaning_zh": "n.电池",
+    "example": "My phone battery is dead, so I need to charge it.（我的手机电池没电了，所以我得给它充电。）",
+    "length": 7
+  },
+  {
+    "word": "bed",
+    "phonetic": "/bed/",
+    "meaning_zh": "n.床",
+    "example": "I made my bed this morning.（今天早上我整理了我的床铺。）",
+    "length": 3
+  },
+  {
+    "word": "beddings",
+    "phonetic": "/ˈbedɪŋz/",
+    "meaning_zh": "n\tn卧具,铺盖,被褥,（家畜）草垫,（建筑）基床",
+    "example": "We need to change the beddings regularly.（我们需要定期更换床上用品。）",
+    "length": 8
+  },
+  {
+    "word": "blanket",
+    "phonetic": "/ˈblæŋkɪt/",
+    "meaning_zh": "n.毛毯，毯子",
+    "example": "She covered herself with a warm blanket.（她用一条温暖的毯子盖住自己。）",
+    "length": 7
+  },
+  {
+    "word": "book",
+    "phonetic": "/bʊk/",
+    "meaning_zh": "n & v\tn.书；本子v.预定，定（房间、车票等）",
+    "example": "I read a book every night.（我每晚读一本书。）",
+    "length": 4
+  },
+  {
+    "word": "bowl",
+    "phonetic": "英式：/bəʊl/，美式：/boʊl/",
+    "meaning_zh": "n.碗",
+    "example": "I ate a bowl of rice for lunch.",
+    "length": 4
+  },
+  {
+    "word": "broom",
+    "phonetic": "/brʊm/",
+    "meaning_zh": "n.扫帚",
+    "example": "She uses a broom to sweep the floor.（她用扫帚扫地。）",
+    "length": 5
+  },
+  {
+    "word": "brush",
+    "phonetic": "/brʌʃ/",
+    "meaning_zh": "v & n\tv.刷；擦n.刷子",
+    "example": "I brush my teeth every morning.（我每天早上刷牙。）",
+    "length": 5
+  },
+  {
+    "word": "cap",
+    "phonetic": "/kæp/",
+    "meaning_zh": "n.帽子；（瓶子的）盖；（钢笔等的）笔套",
+    "example": "She wore a red cap on her head.（她头上戴着一顶红色的帽子。）",
+    "length": 3
+  },
+  {
+    "word": "carpet",
+    "phonetic": "英式：/ˈkɑːpɪt/，美式：/ˈkɑːrpɪt/",
+    "meaning_zh": "n.地毯",
+    "example": "She spilled coffee on the carpet and tried to clean it quickly.（她把咖啡洒在了地毯上，然后赶紧试着清理。）",
+    "length": 6
+  },
+  {
+    "word": "chair",
+    "phonetic": "英式：/tʃeə(r)/，美式：/tʃer/",
+    "meaning_zh": "n.椅子",
+    "example": "I pulled a chair up to the table.（我拉了一把椅子到桌子旁。）",
+    "length": 5
+  },
+  {
+    "word": "chopsticks",
+    "phonetic": "英式：/ˈtʃɒpstɪks/，美式：/ˈtʃɑːpstɪks/",
+    "meaning_zh": "n.筷子;筷子;(chopstick的名词复数)",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "clock",
+    "phonetic": "英式 /klɒk/，美式 /klɑːk/",
+    "meaning_zh": "n.钟",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "clothes",
+    "phonetic": "英式 /kləʊðz/，美式 /kloʊðz/",
+    "meaning_zh": "n.衣服；各种衣物",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "clothing",
+    "phonetic": "英式：/ˈkləʊðɪŋ/，美式：/ˈkloʊðɪŋ/",
+    "meaning_zh": "n.(总称)衣服",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "coat",
+    "phonetic": "英式：/kəʊt/，美式：/koʊt/",
+    "meaning_zh": "n.外套；涂层；表皮；皮毛vt.给……穿外套",
+    "example": "She put on her warm coat before going out.",
+    "length": 4
+  },
+  {
+    "word": "comb",
+    "phonetic": "英式：/kəʊm/，美式：/koʊm/",
+    "meaning_zh": "n & v\tn.梳子v.梳",
+    "example": "She used a comb to tidy her hair before going out.",
+    "length": 4
+  },
+  {
+    "word": "computer",
+    "phonetic": "英式：/kəmˈpjuːtə(r)/，美式：/kəmˈpjuːtər/",
+    "meaning_zh": "n.电子计算机",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "cooker",
+    "phonetic": "/ˈkʊkə(r)/（英式）；/ˈkʊkər/（美式）",
+    "meaning_zh": "n.炊具(锅、炉灶、烤炉等)",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "cupboard",
+    "phonetic": "英式：/ˈkʌbəd/，美式：/ˈkʌbərd/",
+    "meaning_zh": "n.碗柜；橱柜",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "curtain",
+    "phonetic": "英 /ˈkɜːtn/；美 /ˈkɜːrtn/",
+    "meaning_zh": "n.窗帘",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "desk",
+    "phonetic": "/desk/",
+    "meaning_zh": "n.书桌，写字台",
+    "example": "There is a book on the desk.（书桌上有一本书。）",
+    "length": 4
+  },
+  {
+    "word": "door",
+    "phonetic": "英式/dɔː(r)/；美式/dɔːr/",
+    "meaning_zh": "n.门",
+    "example": "Please close the door.（请关上门。）",
+    "length": 4
+  },
+  {
+    "word": "DVD",
+    "phonetic": "",
+    "meaning_zh": "n.【电脑】数字多用光盘",
+    "example": "(struck, struck&stricken)",
+    "length": 3
+  },
+  {
+    "word": "envelope",
+    "phonetic": "英式：/ˈenvələʊp/，美式：/ˈenvəloʊp/",
+    "meaning_zh": "n.信封",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "eraser",
+    "phonetic": "英式：/ɪˈreɪzə(r)/，美式：/ɪˈreɪsər/",
+    "meaning_zh": "n.橡皮擦；黑板擦",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "fan",
+    "phonetic": "/fæn/",
+    "meaning_zh": "n.（电影、运动等的）迷；热心的爱好者（支持者）n.风扇",
+    "example": "I'm a big fan of this author's works.（我是这位作家作品的忠实粉丝。）",
+    "length": 3
+  },
+  {
+    "word": "floor",
+    "phonetic": "英式：/flɔː(r)/，美式：/flɔːr/",
+    "meaning_zh": "n.地面，地板.（楼房的）层",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "fork",
+    "phonetic": "英式：/fɔːk/，美式：/fɔːrk/",
+    "meaning_zh": "n.叉，餐叉",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "format",
+    "phonetic": "/ˈfɔːmæt/（英式） /ˈfɔːrmæt/（美式）",
+    "meaning_zh": "n.（出版物的）版式;[自]（数据安排的）形式;电视节目的总安排;（或计划）",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "fridge",
+    "phonetic": "",
+    "meaning_zh": "n.冰箱",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "garment",
+    "phonetic": "英式 /ˈɡɑːmənt/，美式 /ˈɡɑːrmənt/",
+    "meaning_zh": "n.服装;衣服",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "glove",
+    "phonetic": "/ɡlʌv/",
+    "meaning_zh": "n.手套",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "glue",
+    "phonetic": "/ɡluː/",
+    "meaning_zh": "n.胶水",
+    "example": "I used glue to stick the broken photo frame back together.",
+    "length": 4
+  },
+  {
+    "word": "hat",
+    "phonetic": "/hæt/",
+    "meaning_zh": "n.帽子(一般指有边的)；礼帽",
+    "example": "She wore a red hat to the party.（她戴着一顶红色的帽子去参加派对。）",
+    "length": 3
+  },
+  {
+    "word": "key",
+    "phonetic": "/kiː/",
+    "meaning_zh": "n.钥匙;答案;键;关键",
+    "example": "The key opens the door.（这把钥匙能打开门。）",
+    "length": 3
+  },
+  {
+    "word": "keyboard",
+    "phonetic": "英式：/ˈkiːbɔːd/；美式：/ˈkiːbɔːrd/",
+    "meaning_zh": "n.键盘",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "knife",
+    "phonetic": "",
+    "meaning_zh": "n.小刀;匕首;刀片",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "lamp",
+    "phonetic": "/læmp/",
+    "meaning_zh": "n.灯，油灯；光源",
+    "example": "The lamp on the desk gives off soft light.",
+    "length": 4
+  },
+  {
+    "word": "laundry",
+    "phonetic": "英式：/ˈlɔːndri/，美式：/ˈlɑːndri/",
+    "meaning_zh": "n.洗衣店;要洗的衣服",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "light",
+    "phonetic": "/laɪt/",
+    "meaning_zh": "n, v & a\tn.光，光亮；灯，灯光vt.点（火），点燃a.明亮的；轻的；浅色的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "lock",
+    "phonetic": "/lɒk/（英） /lɑːk/（美）",
+    "meaning_zh": "n & v\tn.锁vt.锁，锁上",
+    "example": "I need to lock the door before I go out.（出门前我需要锁门。）",
+    "length": 4
+  },
+  {
+    "word": "microwave",
+    "phonetic": "/ˈmaɪkrəweɪv/",
+    "meaning_zh": "n.微波",
+    "example": "I heat my leftovers in the microwave every night.",
+    "length": 9
+  },
+  {
+    "word": "mirror",
+    "phonetic": "英式 /ˈmɪrə(r)/，美式 /ˈmɪrər/",
+    "meaning_zh": "n.镜子",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "mop",
+    "phonetic": "英式：/mɒp/，美式：/mɑːp/",
+    "meaning_zh": "n.&v.拖把拖地",
+    "example": "",
+    "length": 3
+  },
+  {
+    "word": "mouse",
+    "phonetic": "",
+    "meaning_zh": "n.鼠，耗子；（计算机）鼠标",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "notebook",
+    "phonetic": "/ˈnəʊtbʊk/（英式）; /ˈnoʊtbʊk/（美式）",
+    "meaning_zh": "n.笔记簿",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "P. C",
+    "phonetic": "",
+    "meaning_zh": "n.个人电子计算机[电脑]",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "pan",
+    "phonetic": "/pæn/",
+    "meaning_zh": "n.平底锅",
+    "example": "",
+    "length": 3
+  },
+  {
+    "word": "paper",
+    "phonetic": "英式：/ˈpeɪpə(r)/，美式：/ˈpeɪpər/",
+    "meaning_zh": "n.纸；报纸",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "pen",
+    "phonetic": "英式 /pɛn/，美式 /pɛn/",
+    "meaning_zh": "n.钢笔，笔",
+    "example": "I need a pen to write this down.（我需要一支笔来写下这个。）",
+    "length": 3
+  },
+  {
+    "word": "pencil",
+    "phonetic": "/ˈpensl/",
+    "meaning_zh": "n.铅笔",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "phone",
+    "phonetic": "英式：/fəʊn/，美式：/foʊn/",
+    "meaning_zh": "n & v.打电话n.电话，电话机",
+    "example": "Can you pass me the phone? I need to call my mom.",
+    "length": 5
+  },
+  {
+    "word": "pillow",
+    "phonetic": "英式 /ˈpɪləʊ/，美式 /ˈpɪloʊ/",
+    "meaning_zh": "n.枕头",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "plate",
+    "phonetic": "/pleɪt/",
+    "meaning_zh": "n.板；片；牌；盘子；盆子",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "plug",
+    "phonetic": "/plʌɡ/",
+    "meaning_zh": "n.塞子vt.（用塞子）把…塞住",
+    "example": "Could you plug the charger into the socket?",
+    "length": 4
+  },
+  {
+    "word": "pocket",
+    "phonetic": "/ˈpɒkɪt/（英式）；/ˈpɑːkɪt/（美式）",
+    "meaning_zh": "n.（衣服的）口袋",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "pot",
+    "phonetic": "/pɒt/（英式） /pɑːt/（美式）",
+    "meaning_zh": "n.锅，壶，瓶，罐",
+    "example": "",
+    "length": 3
+  },
+  {
+    "word": "purse",
+    "phonetic": "英式：/pɜːs/，美式：/pɜːrs/",
+    "meaning_zh": "n.钱包",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "quilt",
+    "phonetic": "/kwɪlt/",
+    "meaning_zh": "n.被子；被状物",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "refrigerator",
+    "phonetic": "英式：/rɪˈfrɪdʒəreɪtə(r)/，美式：/rɪˈfrɪdʒəreɪtər/",
+    "meaning_zh": "n.冰箱",
+    "example": "",
+    "length": 12
+  },
+  {
+    "word": "ruler",
+    "phonetic": "英式 /ˈruːlə(r)/，美式 /ˈruːlər/",
+    "meaning_zh": "n.统治者；直尺",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "scarf",
+    "phonetic": "",
+    "meaning_zh": "n.领巾，围巾",
+    "example": "She wrapped a warm scarf around her neck before heading out.",
+    "length": 5
+  },
+  {
+    "word": "schoolbag",
+    "phonetic": "/ˈskuːlbæɡ/",
+    "meaning_zh": "n.书包",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "scissors",
+    "phonetic": "/ˈsɪzəz/",
+    "meaning_zh": "n.（复数）剪刀，剪子",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "sheet",
+    "phonetic": "/ʃiːt/",
+    "meaning_zh": "n.成幅的薄片，薄板",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "shelf",
+    "phonetic": "",
+    "meaning_zh": "n.架子；搁板；格层；礁；陆架",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "shower",
+    "phonetic": "英式：/ˈʃaʊə(r)/；美式：/ˈʃaʊər/",
+    "meaning_zh": "n.阵雨；淋浴",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "skirt",
+    "phonetic": "英式：/skɜːt/，美式：/skɜːrt/",
+    "meaning_zh": "n.女裙",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "soap",
+    "phonetic": "英式：/səʊp/，美式：/soʊp/",
+    "meaning_zh": "n.肥皂",
+    "example": "Can you pass me the soap?",
+    "length": 4
+  },
+  {
+    "word": "socket",
+    "phonetic": "英式 /ˈsɒkɪt/，美式 /ˈsɑːkɪt/",
+    "meaning_zh": "n.插座;灯座;窝，穴;[解]眼窝，孔窝",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "sofa",
+    "phonetic": "英式：/ˈsəʊfə/，美式：/ˈsoʊfə/",
+    "meaning_zh": "n.（长）沙发",
+    "example": "I often read books on the sofa in the living room.（我经常在客厅的沙发上看书。）",
+    "length": 4
+  },
+  {
+    "word": "speaker",
+    "phonetic": "英式：/ˈspiːkə(r)/，美式：/ˈspikər/",
+    "meaning_zh": "n.演讲人，演说家",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "spoon",
+    "phonetic": "/spuːn/",
+    "meaning_zh": "n.匙,调羹",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "suit",
+    "phonetic": "/suːt/",
+    "meaning_zh": "v & n\tvt.适合n.一套（衣服）",
+    "example": "Does this suit look good on me?",
+    "length": 4
+  },
+  {
+    "word": "suitcase",
+    "phonetic": "/ˈsuːtkeɪs/",
+    "meaning_zh": "n.(旅行用)小提箱,衣箱",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "table",
+    "phonetic": "/ˈteɪbl/",
+    "meaning_zh": "n.桌子，表格",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "tablet",
+    "phonetic": "/ˈtæblət/",
+    "meaning_zh": "n.药片",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "tape",
+    "phonetic": "/teɪp/",
+    "meaning_zh": "n.磁带；录音带",
+    "example": "I need to tape this show so I can watch it later.",
+    "length": 4
+  },
+  {
+    "word": "telephone",
+    "phonetic": "英式：/ˈtelɪfəʊn/，美式：/ˈtelɪfoʊn/",
+    "meaning_zh": "n & v.打电话n.电话",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "television",
+    "phonetic": "",
+    "meaning_zh": "n.电视机",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "toothbrush",
+    "phonetic": "/ˈtuːθbrʌʃ/",
+    "meaning_zh": "n.牙刷",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "toothpaste",
+    "phonetic": "/ˈtuːθpeɪst/",
+    "meaning_zh": "n.牙膏",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "towel",
+    "phonetic": "英式：/ˈtaʊəl/，美式：/ˈtaʊəl/",
+    "meaning_zh": "n.毛巾",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "trousers",
+    "phonetic": "/ˈtraʊzəz/",
+    "meaning_zh": "n.裤子，长裤",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "umbrella",
+    "phonetic": "/ʌmˈbrelə/",
+    "meaning_zh": "n.雨伞",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "wallet",
+    "phonetic": "英式/ˈwɒlɪt/，美式/ˈwɑːlɪt/",
+    "meaning_zh": "n.(放钱,证件等的)皮夹",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "wash",
+    "phonetic": "英式：/wɒʃ/，美式：/wɑːʃ/",
+    "meaning_zh": "v & n.洗(涤)冲洗,洗剂,泼溅,洗的衣服v.洗(涤),冲洗,流过,弄湿",
+    "example": "I need to wash my hands before eating.",
+    "length": 4
+  },
+  {
+    "word": "window",
+    "phonetic": "/ˈwɪndəʊ/ (英), /ˈwɪndoʊ/ (美)",
+    "meaning_zh": "n.窗户；计算机的窗",
+    "example": "",
+    "length": 6
+  }
+]

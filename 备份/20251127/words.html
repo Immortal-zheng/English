@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Immortal 的英语单词本 📘</title>
+  <style>
+    /* 修复 iOS Safari 顶部底部灰色背景问题 */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      min-height: 100vh;
+      background-color: #ffffff;
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 兼容 iPhone 安全区 */
+    body {
+      background-color: #ffffff;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* 设置浏览器状态栏为纯白 */
+    :root {
+      color-scheme: light;
+    }
+
+    :root {
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --bg: #fff;
+      --text: #111;
+      --muted: #666;
+      --blue: #0071e3;
+      --green: #34c759;
+      --orange: #ff9500;
+      --shadow: 0 4px 20px rgba(0, 0, 0, .06);
+      --radius: 20px;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased
+    }
+
+    /* HOME */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 40px 16px;
+      box-sizing: border-box
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600
+    }
+
+    #loadStatus {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .big-btns {
+      display: flex;
+      gap: 18px;
+      flex-wrap: nowrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px
+    }
+
+    @media (max-width:899px) {
+      .big-btns {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px
+      }
+    }
+
+    .big-btn {
+      width: 340px;
+      max-width: 90%;
+      padding: 20px;
+      border-radius: 16px;
+      border: none;
+      box-shadow: var(--shadow);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      transition: .18s;
+      background: #eee
+    }
+
+    .big-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .08)
+    }
+
+    .blue {
+      background: linear-gradient(180deg, var(--blue), #0366c9)
+    }
+
+    .green {
+      background: linear-gradient(180deg, var(--green), #2db34a)
+    }
+
+    .orange {
+      background: linear-gradient(180deg, var(--orange), #e58300)
+    }
+
+    .big-btn .count {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: #fff
+    }
+
+    /* LIST PAGE */
+    #wordPage {
+      display: none;
+      min-height: 100vh
+    }
+
+    header.appbar {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .03);
+      z-index: 20;
+      flex-wrap: wrap
+    }
+
+    /* 顶部工具栏两排布局（手机竖屏） */
+    @media (max-width: 700px) {
+      header.appbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      header.appbar .center {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      #searchInput {
+        flex: 1;
+        min-width: 160px;
+        max-width: 260px;
+      }
+
+      #lengthFilter {
+        width: 100px;
+      }
+
+      #randomizeBtn,
+      #pageActions button {
+        flex: 0 1 auto;
+        min-width: 110px;
+        max-width: 150px;
+        font-size: 15px;
+        padding: 8px 10px;
+      }
+
+      header.appbar .right {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin: 4px 0;
+      }
+    }
+
+    header button,
+    #searchInput,
+    #lengthFilter {
+      border-radius: 10px;
+      border: 1px solid #e6e6e6;
+      padding: 8px 10px;
+      background: #fff
+    }
+
+    #searchInput {
+      min-width: 220px;
+      width: 40vw;
+      max-width: 420px
+    }
+
+    #wordList {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      max-width: 1200px;
+      margin: 0 auto 120px
+    }
+
+    #wordList.phrase-mode {
+      display: block;
+      max-width: 1200px;
+    }
+
+    #wordList.phrase-mode .phrase-group {
+      width: 100%;
+    }
+
+    .word-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: .18s;
+      overflow: visible;
+      box-sizing: border-box;
+      border: 1px solid transparent;
+    }
+
+    .word-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08)
+    }
+
+    /* 抽查次数可视化：卡片边框颜色 */
+    .word-card.review-r1 {
+      /* 抽查已掌握 1 次 */
+      border-color: #ff4d4f;
+      background: #fff5f5;
+    }
+
+    .word-card.review-r2 {
+      /* 抽查已掌握 2 次 */
+      border-color: #ffcc00;
+      background: #fffaf0;
+    }
+
+    .word-card.review-r3 {
+      /* 抽查已掌握 ≥3 次 */
+      border-color: #34c759;
+      background: #f0fff4;
+    }
+
+    .badge-group {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      z-index: 5;
+    }
+    .corner-label {
+      display: inline-flex;
+      align-items: center;
+      background: #e8f9ee;
+      color: var(--green);
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #d8f0e1;
+      white-space: nowrap;
+    }
+    .corner-label.single {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+    }
+    .corner-label.solid {
+      background: linear-gradient(180deg, #30c576, #1f9d56);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .word-card .word {
+      margin-top: 15px
+    }
+
+    .word {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700
+    }
+
+    .clickable-word {
+      cursor: pointer;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .speak {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f5f8ff;
+      border: 1px solid #e6eefc;
+      color: var(--blue);
+      font-size: 18px;
+      cursor: pointer;
+      position: relative;
+      top: 3px
+    }
+
+    .mem {
+      border: none;
+      background: none;
+      font-size: 18px;
+      color: #cfcfcf;
+      cursor: pointer
+    }
+
+    .mem.active {
+      color: var(--orange)
+    }
+
+    .edit,
+    .del {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #888;
+      font-size: 16px
+    }
+
+    .details {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .noteBox {
+      margin-top: 8px
+    }
+
+    .noteBox textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 1px solid #e6e6e6;
+      border-radius: 10px;
+      padding: 8px;
+      font-family: var(--font);
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .noteBox .saveNote {
+      margin-top: 6px;
+      border: 1px solid #e6e6e6;
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .45);
+      z-index: 9999
+    }
+
+    .card {
+      width: min(780px, 92%);
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .28);
+      padding: 32px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative
+    }
+
+    .closeX {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      color: #666
+    }
+
+    .word-large {
+      font-size: 48px;
+      font-weight: 800;
+      text-align: center
+    }
+
+    .phonetic {
+      color: #666;
+      font-size: 16px;
+      margin-top: 4px
+    }
+
+    .explain {
+      display: none;
+      color: #333;
+      font-size: 18px;
+      text-align: left;
+      margin: 10px auto 0;
+      line-height: 1.6;
+      width: 100%;
+      max-width: 520px;
+      box-sizing: border-box;
+    }
+
+    /* 记忆卡片内的笔记展示区，留足高度方便多行阅读 */
+    .mem-note {
+      margin-top: 10px;
+      text-align: left;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .mem-note-input {
+      margin-top: 6px;
+      padding: 10px 12px;
+      background: #f8f9fb;
+      border-radius: 12px;
+      min-height: 100px;
+      max-height: 240px;
+      overflow-y: auto;
+      line-height: 1.5;
+      font-size: 15px;
+      color: #444;
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #e6e6e6;
+      resize: vertical;
+      font-family: var(--font);
+    }
+
+    .fadeIn {
+      animation: fadeIn .18s ease
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px
+    }
+
+    .btn {
+      border: 1px solid #e6e6e6;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff
+    }
+
+    .count {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 6px
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Calendar */
+    #calendarModal .card {
+      width: min(900px, 95%)
+    }
+
+    /* 新版词库详情卡片 */
+    #enrichedModal {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    #enrichedModal .card {
+      width: min(960px, 95%);
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+      border: none;
+      padding: 26px 28px;
+      border-radius: 0;
+    }
+
+    .enriched-title {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .enriched-meta {
+      color: #555;
+      font-size: 14px;
+      margin: 2px 0 6px;
+    }
+
+    .enriched-section {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+    }
+
+    .enriched-section h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #111;
+      letter-spacing: 0.01em;
+    }
+
+    .enriched-item {
+      margin: 4px 0;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    .enriched-chip {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 3px;
+      background: rgba(0, 113, 227, 0.08);
+      color: #0a3b80;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .enriched-subtitle {
+      font-weight: 700;
+      color: #0a0a0a;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 8px
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      width: 100%
+    }
+
+    .cal-day {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 8px;
+      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .cal-day .d {
+      font-size: 12px;
+      color: #666
+    }
+
+    .cal-day .bar {
+      height: 6px;
+      border-radius: 4px;
+      background: #0071e3;
+      opacity: .25
+    }
+
+    .cal-day .min {
+      font-size: 12px;
+      color: #333
+    }
+
+    .cal-day.today {
+      outline: 2px solid #0071e3
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HOME -->
+  <div id="home" style="display:none;">
+    <h1>Immortal 的英语单词本</h1>
+    <button id="settingsBtn"
+      style="position:fixed;top:12px;right:12px;font-size:20px;background:none;border:none;cursor:pointer;">⚙️</button>
+    <p id="loadStatus" style="color:#666;">正在加载 高考英语3500词汇.json…</p>
+    <p id="studyTimeDisplay" style="color:#666;">⏱️ 今日学习：0 分钟 ｜ 累计学习：0 分钟</p>
+
+    <div class="big-btns" role="group" aria-label="主页操作" style="max-width:840px;">
+      <button id="goWordsHome" class="big-btn blue" style="flex:1;">
+        <div class="label">📖 记单词</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">未掌握 / 今日记忆 / 待复习单词 / 拿捏 / 管理词库</div>
+      </button>
+      <button id="goPhrasesHome" class="big-btn orange" style="flex:1;">
+        <div class="label">🧠 记短语</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">未掌握短语 / 今日记忆短语 / 已掌握短语 / 所有短语</div>
+      </button>
+    </div>
+  </div>
+
+  <div id="wordHome" style="display:flex;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:80px 16px 60px;box-sizing:border-box;">
+    <h2 style="margin:0;">📖 记单词</h2>
+    <div class="big-btns" role="group" aria-label="单词操作">
+      <button id="unmasteredBtn" class="big-btn blue">
+        <div class="label">📖 未掌握单词</div>
+        <div class="count" id="unmasteredCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">还未掌握的单词</div>
+      </button>
+      <button id="memoryBtn" class="big-btn orange">
+        <div class="label">🧠 今日记忆</div>
+        <div class="count" id="memoryCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">开始记忆卡片模式</div>
+      </button>
+      <button id="masteredBtn" class="big-btn green">
+        <div class="label">✅ 待复习单词</div>
+        <div class="count" id="masteredCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">按复习轮次筛选并进入复习</div>
+      </button>
+      <button id="doneBtn" class="big-btn" style="background:linear-gradient(180deg,#30c576,#1f9d56);">
+        <div class="label">💪 拿捏</div>
+        <div class="count" id="doneCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">已完全掌握的单词</div>
+      </button>
+      <button id="manageBtn" class="big-btn" style="background:linear-gradient(180deg,#6f7fff,#4b5de8);">
+        <div class="label">🗂️ 管理词库</div>
+        <div class="count" id="manageCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">增加删除修改和查找单词</div>
+      </button>
+    </div>
+    <button id="backHomeFromWords" class="btn" style="margin-top:6px;">← 返回主页</button>
+  </div>
+
+  <div id="phraseHome" style="display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:80px 16px 60px;box-sizing:border-box;">
+    <h2 style="margin:0;">🧠 记短语</h2>
+    <div class="big-btns" role="group" aria-label="短语操作">
+      <button id="phrUnBtn" class="big-btn blue">
+        <div class="label">📑 未掌握短语</div>
+        <div class="count" id="phrUnCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">来自词库搭配，支持备注/编辑/删除</div>
+      </button>
+      <button id="phrMemBtn" class="big-btn orange">
+        <div class="label">🧠 今日记忆短语</div>
+        <div class="count" id="phrMemCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">进入短语记忆卡片模式</div>
+      </button>
+      <button id="phrMasterBtn" class="big-btn green">
+        <div class="label">✅ 已掌握短语</div>
+        <div class="count" id="phrMasterCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">角标可点恢复为未掌握</div>
+      </button>
+      <button id="phrAllBtn" class="big-btn" style="background:linear-gradient(180deg,#8991a3,#6f7686);">
+        <div class="label">📚 所有短语</div>
+        <div class="count" id="phrAllCount">0</div>
+        <div class="hint" style="font-size:13px;opacity:.9;">查看全量搭配短语</div>
+      </button>
+    </div>
+    <button id="backHomeFromPhrases" class="btn" style="margin-top:6px;">← 返回主页</button>
+  </div>
+
+
+    <!-- 设置侧边抽屉菜单 -->
+    <div id="settingsDrawer">
+      <h3>设置</h3>
+      <button id="backupBtn" class="btn">💾 备份学习数据</button>
+      <button id="exportJsonBtn" class="btn">📤 导出专属词库</button>
+      <label for="fileInput" class="btn">📂 加载词库文件</label>
+      <input type="file" id="fileInput" accept="application/json" style="display:none;">
+      <button id="openCalendarBtn" class="btn">📅 学习时间汇总</button>
+      <button id="toggleMockBtn" class="btn">🧪 测试模式：关闭</button>
+      <button id="resetAICountBtn" class="btn">♻️ 重置 AI 调用次数</button>
+      <button id="closeDrawer" class="btn" style="background:#eee;">关闭菜单</button>
+    </div>
+    <div id="settingsOverlay"></div>
+  </div>
+
+  <!-- LIST PAGE -->
+  <div id="wordPage" style="display:none;">
+    <header class="appbar">
+      <div class="left"><button id="backBtn">← 返回</button></div>
+      <div class="center">
+        <input id="searchInput" type="search" placeholder="搜索单词或中文释义..." />
+        <select id="lengthFilter">
+          <option value="">长度</option>
+        </select>
+      </div>
+      <div class="right" style="margin-left:auto;">
+        <div id="pageActions"></div>
+      </div>
+    </header>
+    <main id="wordList" role="list" aria-live="polite"></main>
+  </div>
+
+  <!-- Memory Card Modal -->
+  <div id="memModal" class="modal" aria-hidden="true">
+    <div class="card" role="dialog" aria-modal="true" aria-label="记忆卡片">
+      <button class="closeX" id="memClose" title="关闭">×</button>
+      <div class="count" id="memCountLabel">0 / 0</div>
+      <div class="word-large" id="memWord">word</div>
+      <div class="phonetic" id="memPhonetic"></div>
+      <button id="memSpeakBtn" class="btn" style="padding:4px 6px;font-size:16px;">🔈</button>
+      <div class="explain" id="memExplain"></div>
+      <div class="controls" style="flex-wrap: wrap; justify-content: center; gap: 8px;">
+        <button id="prevBtn" class="btn">⬅ 上一个</button>
+        <button id="revealBtn" class="btn">显示释义</button>
+        <button id="nextBtn" class="btn">下一个 ➡</button>
+        <button id="shuffleCards" class="btn">随机顺序</button>
+      <button id="markMasteredBtn" class="btn btn-primary">✅ 加入待复习</button>
+      </div>
+      <div style="color:#999;font-size:12px;margin-top:4px;">快捷键：← 上一个 · → 下一个 · ↑ 随机 · ↓ 显示/隐藏释义</div>
+    </div>
+  </div>
+
+  <!-- Calendar Modal -->
+  <div id="calendarModal" class="modal">
+    <div class="card">
+      <button class="closeX" id="calClose">×</button>
+      <div class="cal-header">
+        <strong>每日记忆时间</strong>
+        <div>
+          <button id="calPrev" class="btn">上月</button>
+          <button id="calToday" class="btn">今日</button>
+          <button id="calNext" class="btn">下月</button>
+          <button id="clearStudyTimeBtn" class="btn" style="margin-left:6px;">🗑️ 清空学习时长</button>
+        </div>
+      </div>
+      <div id="calTitle" style="margin-bottom:8px;color:#666;"></div>
+      <div id="calGrid" class="cal-grid"></div>
+    </div>
+  </div>
+
+  <!-- 新版词库详情 Modal -->
+  <div id="enrichedModal" class="modal" aria-hidden="true">
+    <div class="card">
+      <button class="closeX" id="enrichedClose">×</button>
+      <div id="enrichedContent" style="width:100%;max-height:70vh;overflow:auto;"></div>
+    </div>
+  </div>
+
+  <style>
+    /* Apple风格悬浮菜单 */
+    /* ===== 悬浮 AI 造句按钮 ===== */
+    
+
+    
+
+    /* 保证 pageActions 区域全局居中 */
+    #pageActions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    #settingsDrawer {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      width: 200px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 20px;
+      box-sizing: border-box;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
+    #settingsDrawer.open {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    #settingsDrawer h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #111;
+      text-align: center;
+    }
+
+    #settingsDrawer button,
+    #settingsDrawer label.btn {
+      margin: 4px 0;
+      text-align: left;
+      font-size: 15px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(10px);
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #settingsDrawer button:hover,
+    #settingsDrawer label.btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    #settingsOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.2);
+      z-index: 9998;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    #settingsOverlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+  </style>
+
+
+  <script>
+    // ======= 同步 masteredWords 工具函数与增强 startMasteredReview =======
+    function syncMasteredFromStorage() {
+      try {
+        const stored = localStorage.getItem('masteredWords');
+        if (stored) {
+          mastered = JSON.parse(stored);
+          ensureMasteredState();
+          console.log('✅ 已同步 mastered 数据:', mastered);
+        } else {
+          mastered = {};
+          console.warn('⚠️ localStorage 中未找到 masteredWords');
+        }
+      } catch (err) {
+        console.error('⚠️ 同步 mastered 数据失败:', err);
+        mastered = {};
+      }
+    }
+
+    function startMasteredReview(stage) {
+      syncMasteredFromStorage(); // ✅ 每次调用前强制同步最新 mastered 数据
+      ensureMasteredState();
+      let wordsArr = [];
+      if (!stage) {
+        wordsArr = getDueMasteredWords();
+        if (!wordsArr.length) {
+          alert('⚠️ 今日没有到期需要复习的单词。');
+          return;
+        }
+      } else {
+        wordsArr = getStageWords(stage, null).filter(w => getStageKey(mastered[w]) !== 'done');
+        if (!wordsArr.length) {
+          alert(`⚠️ 复习 ${stage} 次的单词为空。`);
+          return;
+        }
+      }
+      startReviewSession(wordsArr);
+    }
+
+    function isPhraseView() {
+      return ['phrase-unmastered', 'phrase-memory', 'phrase-mastered', 'phrase-all'].includes(currentView);
+    }
+    /* ========= 状态 ========= */
+    let words = [];  // 视图用
+    let baseWords = [];
+    let mastered = JSON.parse(localStorage.getItem('masteredWords') || '{}'); // 使用映射对象
+    let memory = JSON.parse(localStorage.getItem('memoryWords') || '{}');
+    let notes = JSON.parse(localStorage.getItem('notes') || '{}');
+    let custom = JSON.parse(localStorage.getItem('customWords') || '{}');
+    let deleted = JSON.parse(localStorage.getItem('deletedWords') || '{}');
+    let enrichedMap = {}; // 新版词库映射
+    let enrichedCustom = JSON.parse(localStorage.getItem('enrichedCustom') || '{}');
+    // 短语数据
+    let phrases = [];
+    let phraseMastered = JSON.parse(localStorage.getItem('phraseMastered') || '{}');
+    let phraseMemory = JSON.parse(localStorage.getItem('phraseMemory') || '{}');
+    let phraseNotes = JSON.parse(localStorage.getItem('phraseNotes') || '{}');
+    let phraseDeleted = JSON.parse(localStorage.getItem('phraseDeleted') || '{}');
+    let currentView = ''; // 'unmastered' | 'mastered' | 'memory'
+    let randomized = false;
+    let masteredStageFilter = 'today'; // 'today' | '1'..'7' | 'done'
+    // 间隔复习计划（天）
+    const REVIEW_SCHEDULE_DAYS = [1, 3, 7, 14, 30, 90, 180];
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    function normalizeMasteredEntry(val, now = Date.now()) {
+      if (!val) return null;
+      if (typeof val === 'object' && val.masteredAt) {
+        return {
+          masteredAt: Number(val.masteredAt) || now,
+          reviewIndex: Number(val.reviewIndex) || 0,
+          lastReviewAt: val.lastReviewAt ? Number(val.lastReviewAt) : null
+        };
+      }
+      // 兼容旧版布尔值
+      return { masteredAt: now, reviewIndex: 0, lastReviewAt: null };
+    }
+    function normalizeMasteredMap(map) {
+      const now = Date.now();
+      const out = {};
+      Object.entries(map || {}).forEach(([k, v]) => {
+        const meta = normalizeMasteredEntry(v, now);
+        if (meta) out[k] = meta;
+      });
+      return out;
+    }
+    function ensureMasteredState() {
+      mastered = normalizeMasteredMap(mastered);
+      phraseMastered = normalizeMasteredMap(phraseMastered);
+      localStorage.setItem('masteredWords', JSON.stringify(mastered));
+      localStorage.setItem('phraseMastered', JSON.stringify(phraseMastered));
+    }
+    ensureMasteredState();
+    function getNextReviewAt(meta) {
+      if (!meta) return null;
+      const idx = Number(meta.reviewIndex) || 0;
+      if (idx >= REVIEW_SCHEDULE_DAYS.length) return null;
+      const base = meta.lastReviewAt || meta.masteredAt || Date.now();
+      return base + REVIEW_SCHEDULE_DAYS[idx] * DAY_MS;
+    }
+    function isDue(meta, now = Date.now()) {
+      const next = getNextReviewAt(meta);
+      return next !== null && next <= now;
+    }
+    function recordReviewProgress(word, isPhrase = false) {
+      const map = isPhrase ? phraseMastered : mastered;
+      const now = Date.now();
+      const meta = normalizeMasteredEntry(map[word], now) || { masteredAt: now, reviewIndex: 0, lastReviewAt: null };
+      meta.lastReviewAt = now;
+      if (meta.reviewIndex < REVIEW_SCHEDULE_DAYS.length) meta.reviewIndex += 1;
+      map[word] = meta;
+      localStorage.setItem(isPhrase ? 'phraseMastered' : 'masteredWords', JSON.stringify(map));
+    }
+    function resetMasteredProgress(word, isPhrase = false) {
+      const map = isPhrase ? phraseMastered : mastered;
+      const now = Date.now();
+      map[word] = { masteredAt: now, reviewIndex: 0, lastReviewAt: null };
+      localStorage.setItem(isPhrase ? 'phraseMastered' : 'masteredWords', JSON.stringify(map));
+    }
+    function getDueMasteredWords(limit = null) {
+      const now = Date.now();
+      const list = Object.entries(mastered).map(([word, meta]) => {
+        const norm = normalizeMasteredEntry(meta);
+        mastered[word] = norm;
+        return { word, next: getNextReviewAt(norm) };
+      }).filter(item => item.next !== null && item.next <= now)
+        .sort((a, b) => (a.next || 0) - (b.next || 0));
+      localStorage.setItem('masteredWords', JSON.stringify(mastered));
+      if (limit) return list.slice(0, limit).map(i => i.word);
+      return list.map(i => i.word);
+    }
+    function getStageWords(stage, limit = null) {
+      const now = Date.now();
+      const list = Object.entries(mastered).map(([word, meta]) => {
+        const norm = normalizeMasteredEntry(meta);
+        mastered[word] = norm;
+        return { word, next: getNextReviewAt(norm), stageIndex: Number(norm.reviewIndex) || 0 };
+      }).filter(item => item.stageIndex === stage - 1 && item.next !== null && item.next <= now)
+        .sort((a, b) => (a.next || 0) - (b.next || 0));
+      localStorage.setItem('masteredWords', JSON.stringify(mastered));
+      if (limit) return list.slice(0, limit).map(i => i.word);
+      return list.map(i => i.word);
+    }
+    function getStageKey(meta) {
+      const idx = Number((meta && meta.reviewIndex) || 0);
+      if (idx >= REVIEW_SCHEDULE_DAYS.length) return 'done';
+      return String(idx + 1);
+    }
+    function getStageStats() {
+      const now = Date.now();
+      const stageCounts = Array(REVIEW_SCHEDULE_DAYS.length).fill(0);
+      let todayCount = 0;
+      let doneCount = 0;
+      Object.entries(mastered).forEach(([word, meta]) => {
+        const norm = normalizeMasteredEntry(meta);
+        mastered[word] = norm;
+        const idx = Number(norm.reviewIndex) || 0;
+        if (idx >= REVIEW_SCHEDULE_DAYS.length) { doneCount++; return; }
+        stageCounts[idx]++;
+        if (isDue(norm, now)) todayCount++;
+      });
+      localStorage.setItem('masteredWords', JSON.stringify(mastered));
+      return { todayCount, stageCounts, doneCount };
+    }
+    function getStageWords(stage, limit = null) {
+      const now = Date.now();
+      const list = Object.entries(mastered).map(([word, meta]) => {
+        const norm = normalizeMasteredEntry(meta);
+        mastered[word] = norm;
+        return { word, next: getNextReviewAt(norm), stageIndex: Number(norm.reviewIndex) || 0 };
+      }).filter(item => item.stageIndex === stage - 1 && item.next !== null && item.next <= now)
+        .sort((a, b) => (a.next || 0) - (b.next || 0));
+      localStorage.setItem('masteredWords', JSON.stringify(mastered));
+      if (limit) return list.slice(0, limit).map(i => i.word);
+      return list.map(i => i.word);
+    }
+    function pickReviewStage() {
+      const input = prompt('请选择复习轮次（1-7）：', '1');
+      if (!input) return null;
+      const n = parseInt(input, 10);
+      if (isNaN(n) || n < 1 || n > REVIEW_SCHEDULE_DAYS.length) {
+        alert('请输入 1-7 的数字');
+        return null;
+      }
+      return n;
+    }
+    function formatDate(ts) {
+      const d = new Date(ts);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const da = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${da}`;
+    }
+    // 统计每个单词抽查次数
+    let reviewStats = JSON.parse(localStorage.getItem('reviewStats') || '{}');
+    // 抽查计数辅助函数
+    function incrementReviewCount(word) {
+      if (!reviewStats[word]) reviewStats[word] = 0;
+      reviewStats[word]++;
+      localStorage.setItem('reviewStats', JSON.stringify(reviewStats));
+    }
+
+    function getReviewClass(word) {
+      const n = reviewStats[word] || 0;
+      if (n >= 3) return 'review-r3';
+      if (n === 2) return 'review-r2';
+      if (n === 1) return 'review-r1';
+      return '';
+    }
+
+    // ====== AI 调用测试模式与次数限制 ======
+    const AI = {
+      mock: JSON.parse(localStorage.getItem('aiMock') || 'false'),
+      dailyLimit: 999999
+    };
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function getAiCount() {
+      const key = 'aiTestCount_' + todayStr();
+      return Number(localStorage.getItem(key) || 0);
+    }
+    function incAiCount() {
+      const key = 'aiTestCount_' + todayStr();
+      const n = getAiCount() + 1;
+      localStorage.setItem(key, String(n));
+      return n;
+    }
+    function setMock(val) {
+      AI.mock = !!val;
+      localStorage.setItem('aiMock', JSON.stringify(AI.mock));
+      const btn = document.getElementById('toggleMockBtn');
+      if (btn) btn.textContent = '🧪 测试模式：' + (AI.mock ? '开启' : '关闭');
+    }
+
+    /* ========= 元素 ========= */
+    const home = document.getElementById('home');
+    const wordHome = document.getElementById('wordHome');
+    const phraseHome = document.getElementById('phraseHome');
+    const wordPage = document.getElementById('wordPage');
+    const goWordsHome = document.getElementById('goWordsHome');
+    const goPhrasesHome = document.getElementById('goPhrasesHome');
+    const backHomeFromWords = document.getElementById('backHomeFromWords');
+    const backHomeFromPhrases = document.getElementById('backHomeFromPhrases');
+    const unmasteredBtn = document.getElementById('unmasteredBtn');
+    const masteredBtn = document.getElementById('masteredBtn');
+    const doneBtn = document.getElementById('doneBtn');
+    const memoryBtn = document.getElementById('memoryBtn');
+    const manageBtn = document.getElementById('manageBtn');
+    const phrUnBtn = document.getElementById('phrUnBtn');
+    const phrMemBtn = document.getElementById('phrMemBtn');
+    const phrMasterBtn = document.getElementById('phrMasterBtn');
+    const phrAllBtn = document.getElementById('phrAllBtn');
+    const loadStatus = document.getElementById('loadStatus');
+    const fileInput = document.getElementById('fileInput');
+    const backBtn = document.getElementById('backBtn');
+    const wordList = document.getElementById('wordList');
+    const searchInput = document.getElementById('searchInput');
+    const lengthFilter = document.getElementById('lengthFilter');
+    const randomizeBtn = document.getElementById('randomizeBtn');
+    const pageActions = document.getElementById('pageActions');
+    const unmasteredCount = document.getElementById('unmasteredCount');
+    const masteredCount = document.getElementById('masteredCount');
+    const memoryCount = document.getElementById('memoryCount');
+    const manageCount = document.getElementById('manageCount');
+    const phrUnCount = document.getElementById('phrUnCount');
+    const phrMemCount = document.getElementById('phrMemCount');
+    const phrMasterCount = document.getElementById('phrMasterCount');
+    const phrAllCount = document.getElementById('phrAllCount');
+    const backupBtn = document.getElementById('backupBtn');
+    const exportJsonBtn = document.getElementById('exportJsonBtn');
+
+    // Calendar
+    const openCalendarBtn = document.getElementById('openCalendarBtn');
+    const calendarModal = document.getElementById('calendarModal');
+    const calClose = document.getElementById('calClose');
+    const calPrev = document.getElementById('calPrev');
+    const calToday = document.getElementById('calToday');
+    const calNext = document.getElementById('calNext');
+    const calTitle = document.getElementById('calTitle');
+    const calGrid = document.getElementById('calGrid');
+    const clearStudyBtn = document.getElementById('clearStudyTimeBtn');
+    const resetAICountBtn = document.getElementById('resetAICountBtn');
+    // 新版词库详情
+    const enrichedModal = document.getElementById('enrichedModal');
+    const enrichedClose = document.getElementById('enrichedClose');
+    const enrichedContent = document.getElementById('enrichedContent');
+
+    // === 设置侧边菜单逻辑 ===
+    const settingsBtn = document.getElementById('settingsBtn');
+    const drawer = document.getElementById('settingsDrawer');
+    const overlay = document.getElementById('settingsOverlay');
+    const closeDrawer = document.getElementById('closeDrawer');
+
+    settingsBtn.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    closeDrawer.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+    overlay.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+
+    if (resetAICountBtn) {
+      resetAICountBtn.onclick = async () => {
+        try {
+          const res = await fetch('/userdata/reset_ai_log.php');
+          const data = await res.json();
+          // 同步清除本地当日计数
+          localStorage.removeItem('aiTestCount_' + todayStr());
+          if (data.status === 'ok') {
+            alert('✅ 已重置 AI 调用次数');
+          } else {
+            alert('⚠️ 重置失败');
+          }
+        } catch (err) {
+          alert('⚠️ 无法连接服务器');
+        }
+      };
+    }
+
+    /* 记忆卡片元素 */
+    const memModal = document.getElementById('memModal');
+    const memClose = document.getElementById('memClose');
+    const memWordEl = document.getElementById('memWord');
+    const memPhoneticEl = document.getElementById('memPhonetic');
+    const memExplainEl = document.getElementById('memExplain');
+    const memCountLabel = document.getElementById('memCountLabel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    // 切换释义按钮（命名变更为 toggleMeaningBtn）
+    const toggleMeaningBtn = document.getElementById('revealBtn');
+    const shuffleCards = document.getElementById('shuffleCards');
+
+    /* 记忆模式状态 */
+    let memList = [];   // word objects
+    let memOrder = [];  // indices
+    let memIndex = 0;
+    // 记忆卡片释义显示全局状态
+    let showMeaning = true;
+
+    /* ========= 加载流程 ========= */
+    window.addEventListener('DOMContentLoaded', initApp);
+
+    async function initApp() {
+      showBootMsg('⏳ 正在从云端加载学习进度…');
+      await loadBackupData();
+      renderStudyTime();
+      showBootMsg('⏳ 正在加载词库…');
+      await loadWordLibrary();
+      await loadEnrichedLibrary();
+      cleanupBadExamples();
+      removeBootMsg();
+      initFilters();
+      updateCounts();
+      bindUIEvents();
+      // 初始化测试模式按钮
+      setMock(AI.mock);
+      const mockBtn = document.getElementById('toggleMockBtn');
+      if (mockBtn) mockBtn.onclick = () => setMock(!AI.mock);
+      // warm voices
+      if (window.speechSynthesis) {
+        const v = speechSynthesis.getVoices();
+        if (!v.length) speechSynthesis.onvoiceschanged = () => { };
+      }
+    }
+
+    function showBootMsg(msg) {
+      let el = document.getElementById('boot-msg');
+      if (!el) { el = document.createElement('div'); el.id = 'boot-msg'; el.style.cssText = 'text-align:center;margin-top:20px;font-size:15px;color:#555;'; document.body.prepend(el); }
+      el.textContent = msg;
+    }
+    function removeBootMsg() { const el = document.getElementById('boot-msg'); if (el) el.remove(); }
+
+    async function loadWordLibrary() {
+      try {
+        const res = await fetch('./高考英语3500词汇.json');
+        if (!res.ok) throw new Error('not found');
+        const data = await res.json();
+        baseWords = normalizeWords(data);
+        cleanupBadExamples();
+        rebuildWords();
+        updateCounts();
+        loadStatus.textContent = '✅ 词库加载成功';
+      } catch (e) {
+        loadStatus.textContent = '❌ 无法自动加载，请手动上传 JSON';
+      }
+    }
+
+    async function loadEnrichedLibrary() {
+      try {
+        const res = await fetch('./高考英语3500词汇_enriched.json');
+        if (!res.ok) throw new Error('not found');
+        const data = await res.json();
+        enrichedMap = {};
+        data.forEach(item => {
+          if (item && item.word) enrichedMap[item.word.toLowerCase()] = item;
+        });
+        // 合并本地自定义覆盖
+        Object.keys(enrichedCustom || {}).forEach(k => {
+          enrichedMap[k] = { ...(enrichedMap[k] || {}), ...enrichedCustom[k], word: enrichedCustom[k].word || (enrichedMap[k] && enrichedMap[k].word) || k };
+        });
+        console.log('✅ 新版词库已加载', Object.keys(enrichedMap).length);
+        buildPhrases();
+        updateCounts();
+      } catch (e) {
+        console.warn('⚠️ 未能加载新版词库：', e.message);
+      }
+    }
+
+    /* 手动加载 */
+    fileInput.addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        try {
+          const data = JSON.parse(evt.target.result);
+          baseWords = normalizeWords(data);
+          rebuildWords();
+          initFilters();
+          updateCounts();
+          loadStatus.textContent = '✅ 手动加载成功';
+          markDirty();
+        } catch (err) { alert('JSON 格式错误'); }
+      };
+      reader.readAsText(f, 'utf-8');
+    });
+
+    /* 统一格式 */
+    function normalizeWords(arr) {
+      const fixed = arr.map(w => ({
+        word: (w.word || '').trim(),
+        phonetic: w.phonetic || '',
+        meaning_zh: w.meaning_zh || w.meaning || '',
+        example: (w.example && String(w.example).trim()) ? w.example : '',
+        length: w.length || (w.word ? w.word.length : 0)
+      })).filter(w => w.word);
+      const map = {}; fixed.forEach(x => { map[x.word.toLowerCase()] = x; });
+      return Object.values(map).sort((a, b) => a.word.localeCompare(b.word));
+    }
+
+    /* 应用 custom/删除，重建视图 words */
+    function rebuildWords() {
+      const map = {};
+      baseWords.forEach(w => { if (!deleted[w.word]) map[w.word] = { ...w }; });
+      Object.values(custom).forEach(ov => {
+        if (ov._old && map[ov._old]) delete map[ov._old];
+        map[ov.word] = {
+          word: ov.word, phonetic: ov.phonetic || '', meaning_zh: ov.meaning_zh || '',
+          example: ov.example || '', length: ov.length || (ov.word ? ov.word.length : 0)
+        };
+      });
+      words = Object.values(map).sort((a, b) => a.word.localeCompare(b.word));
+    }
+
+    /* 构建短语列表（来自新版词库 collocations） */
+    function buildPhrases() {
+      const map = {};
+      Object.values(enrichedMap || {}).forEach(item => {
+        (item.collocations || []).forEach(c => {
+          const phrase = (c && c.phrase) ? String(c.phrase).trim() : '';
+          if (!phrase) return;
+          const key = phrase.toLowerCase();
+          if (phraseDeleted[key]) return;
+          const src = item.word || '';
+          const srcLen = src ? src.length : phrase.length;
+          map[phrase.toLowerCase()] = {
+            word: phrase,
+            meaning_zh: c.cn || '',
+            example: '',
+            phonetic: '',
+            sourceWord: src,
+            length: srcLen
+          };
+        });
+        (item.fixed_phrases || []).forEach(c => {
+          const phrase = (c && c.phrase) ? String(c.phrase).trim() : '';
+          if (!phrase) return;
+          const key = phrase.toLowerCase();
+          if (phraseDeleted[key]) return;
+          const src = item.word || '';
+          const srcLen = src ? src.length : phrase.length;
+          map[phrase.toLowerCase()] = {
+            word: phrase,
+            meaning_zh: c.cn || '',
+            example: '',
+            phonetic: '',
+            sourceWord: src,
+            length: srcLen
+          };
+        });
+      });
+      phrases = Object.values(map).sort((a, b) => {
+        const la = a.length || 0, lb = b.length || 0;
+        if (la !== lb) return la - lb;
+        return a.word.localeCompare(b.word);
+      });
+    }
+
+    /* 过滤长度选项 */
+    function initFilters() {
+      const lengths = Array.from(new Set([...words, ...phrases].map(w => w.length))).sort((a, b) => a - b);
+      lengthFilter.innerHTML = '<option value="">长度</option>';
+      lengths.forEach(l => {
+        const o = document.createElement('option'); o.value = l; o.textContent = `${l} 字母`; lengthFilter.appendChild(o);
+      });
+    }
+
+    /* 计数 */
+    function updateCounts() {
+      const total = words.length;
+      const masteredEntries = Object.entries(mastered).filter(([k]) => words.find(w => w.word === k));
+      const masteredCnt = masteredEntries.length;
+      const doneCnt = masteredEntries.filter(([, meta]) => {
+        const m = normalizeMasteredEntry(meta);
+        return (Number(m?.reviewIndex) || 0) >= REVIEW_SCHEDULE_DAYS.length;
+      }).length;
+      const memoryCnt = Object.keys(memory).filter(k => words.find(w => w.word === k)).length;
+      unmasteredCount.textContent = Math.max(0, total - masteredCnt);
+      masteredCount.textContent = masteredCnt;
+      const doneEl = document.getElementById('doneCount');
+      if (doneEl) doneEl.textContent = doneCnt;
+      memoryCount.textContent = memoryCnt;
+      if (manageCount) manageCount.textContent = total;
+      // 短语计数
+      const pTotal = phrases.length;
+      const pMastered = Object.keys(phraseMastered).filter(k => phrases.find(p => p.word === k)).length;
+      const pMem = Object.keys(phraseMemory).filter(k => phrases.find(p => p.word === k)).length;
+      if (phrUnCount) phrUnCount.textContent = Math.max(0, pTotal - pMastered);
+      if (phrMasterCount) phrMasterCount.textContent = pMastered;
+      if (phrMemCount) phrMemCount.textContent = pMem;
+      if (phrAllCount) phrAllCount.textContent = pTotal;
+    }
+
+    /* 导航 */
+    goWordsHome.onclick = () => { home.style.display = 'none'; wordHome.style.display = 'flex'; phraseHome.style.display = 'none'; };
+    goPhrasesHome.onclick = () => { home.style.display = 'none'; wordHome.style.display = 'none'; phraseHome.style.display = 'flex'; };
+    backHomeFromWords.onclick = () => { window.location.href = 'index.html'; };
+    backHomeFromPhrases.onclick = () => { window.location.href = 'index.html'; };
+    unmasteredBtn.onclick = () => { wordHome.style.display = 'none'; showWords('unmastered'); };
+    masteredBtn.onclick = () => { masteredStageFilter = 'today'; wordHome.style.display = 'none'; showWords('mastered'); };
+    doneBtn.onclick = () => { masteredStageFilter = 'done'; wordHome.style.display = 'none'; showWords('mastered'); };
+    memoryBtn.onclick = () => { wordHome.style.display = 'none'; showWords('memory'); };
+    manageBtn.onclick = () => { wordHome.style.display = 'none'; showWords('manage'); };
+    phrUnBtn.onclick = () => { phraseHome.style.display = 'none'; showWords('phrase-unmastered'); };
+    phrMemBtn.onclick = () => { phraseHome.style.display = 'none'; showWords('phrase-memory'); };
+    phrMasterBtn.onclick = () => { phraseHome.style.display = 'none'; showWords('phrase-mastered'); };
+    phrAllBtn.onclick = () => { phraseHome.style.display = 'none'; showWords('phrase-all'); };
+    backBtn.onclick = () => {
+      stopStudyTimer();
+      wordPage.style.display = 'none';
+      if (isPhraseView()) {
+        phraseHome.style.display = 'flex';
+        wordHome.style.display = 'none';
+      } else {
+        wordHome.style.display = 'flex';
+        phraseHome.style.display = 'none';
+      }
+      home.style.display = 'none';
+      updateCounts();
+      pageActions.innerHTML = '';
+      renderStudyTime();
+    };
+
+    function showWords(view) {
+      currentView = view; randomized = false;
+      home.style.display = 'none'; wordPage.style.display = 'block';
+      searchInput.value = ''; lengthFilter.value = '';
+      setupPageActions(); renderWords();
+      // 控制 AI 造句按钮显示，仅在记忆页面
+      const aiBtn = document.getElementById('');
+      if (aiBtn) aiBtn.style.display = (currentView === 'memory' || currentView === 'phrase-memory') ? 'block' : 'none';
+    }
+
+    /* 页内动作区 */
+    function setupPageActions() {
+      pageActions.innerHTML = '';
+      if (currentView === 'unmastered' || currentView === 'phrase-unmastered') {
+        const randBtn = document.createElement('button');
+        randBtn.textContent = '🎯 随机抽取 20 个加入今日记忆';
+        randBtn.style.background = 'linear-gradient(180deg, #ff9500, #e07b00)';
+        randBtn.style.color = '#fff';
+        randBtn.style.fontWeight = '700';
+        randBtn.style.fontSize = '17px';
+        randBtn.style.borderRadius = '14px';
+        randBtn.style.boxShadow = '0 6px 20px rgba(255,149,0,0.35)';
+        randBtn.style.transition = 'all 0.2s';
+        randBtn.style.display = 'flex';
+        randBtn.style.justifyContent = 'center';
+        randBtn.style.alignItems = 'center';
+        randBtn.style.margin = '30px auto';
+        randBtn.style.width = 'max-content';
+        randBtn.style.maxWidth = '90vw';
+        randBtn.style.padding = '16px 30px';
+        randBtn.style.textAlign = 'center';
+        randBtn.style.position = 'relative';
+        randBtn.style.left = '0';
+        randBtn.style.transform = 'none';
+        randBtn.style.whiteSpace = 'nowrap';
+        randBtn.style.cursor = 'pointer';
+        randBtn.style.boxSizing = 'border-box';
+        randBtn.onmouseenter = () => randBtn.style.transform = 'scale(1.05)';
+        randBtn.onmouseleave = () => randBtn.style.transform = 'none';
+        randBtn.style.border = 'none';
+        randBtn.onclick = () => {
+          randomPickToMemory(20, false);
+          const modal = document.createElement('div');
+          modal.className = 'modal';
+          modal.style.display = 'flex';
+          modal.innerHTML = `
+            <div class="card" style="gap:16px; text-align:center;">
+              <h3>随机挑选的20个单词已添加，是否现在去记忆？</h3>
+              <div style="display:flex; gap:12px; justify-content:center;">
+                <button id="goMemoryBtn" class="btn btn-primary">去记忆</button>
+                <button id="closeModalBtn" class="btn">关闭</button>
+              </div>
+            </div>`;
+          document.body.appendChild(modal);
+          document.body.style.overflow = 'hidden';
+
+          modal.querySelector('#goMemoryBtn').onclick = () => {
+            modal.remove();
+            document.body.style.overflow = '';
+            showWords('memory');
+          };
+          modal.querySelector('#closeModalBtn').onclick = () => {
+            modal.remove();
+            document.body.style.overflow = '';
+          };
+        };
+        pageActions.appendChild(randBtn);
+      }
+      // 移除顶部 AI 造句工具栏（如存在）
+      if (currentView === 'memory' || currentView === 'phrase-memory') {
+        const aiMemoryTools = document.getElementById('aiMemoryTools');
+        if (aiMemoryTools && aiMemoryTools.parentNode) {
+          aiMemoryTools.parentNode.removeChild(aiMemoryTools);
+        }
+        const aiGeneratedParagraph = document.getElementById('aiGeneratedParagraph');
+        if (aiGeneratedParagraph && aiGeneratedParagraph.parentNode) {
+          aiGeneratedParagraph.parentNode.removeChild(aiGeneratedParagraph);
+        }
+        const clearBtn = document.createElement('button');
+        clearBtn.textContent = '清空今日记忆';
+        clearBtn.onclick = () => {
+          if (!confirm('确定清空今日记忆吗？')) return;
+          if (!confirm('请再次确认：清空将删除今日记忆中的所有单词。')) return;
+          if (isPhraseView()) { phraseMemory = {}; localStorage.setItem('phraseMemory', JSON.stringify(phraseMemory)); }
+          else { memory = {}; localStorage.setItem('memoryWords', JSON.stringify(memory)); }
+          renderWords(); updateCounts(); markDirty();
+          // 清除AI生成结果
+          const aiDiv = document.getElementById('aiGeneratedParagraph');
+          if (aiDiv) aiDiv.style.display = "none";
+        };
+        const startBtn = document.createElement('button');
+        startBtn.textContent = '开始记忆';
+        startBtn.style.background = 'var(--blue)'; startBtn.style.color = '#fff';
+        const memCount = isPhraseView() ? Object.keys(phraseMemory).length : Object.keys(memory).length;
+        startBtn.disabled = memCount === 0;
+        startBtn.title = startBtn.disabled ? '请先添加一些内容到今日记忆' : '';
+        startBtn.onclick = () => openMemoryCards();
+        pageActions.appendChild(clearBtn);
+        pageActions.appendChild(startBtn);
+      }
+      if (currentView === 'mastered') {
+        ensureMasteredState();
+        // 复习轮次筛选 + 复习按钮
+        const controlRow = document.createElement('div');
+        controlRow.style.display = 'flex';
+        controlRow.style.flexWrap = 'wrap';
+        controlRow.style.alignItems = 'center';
+        controlRow.style.gap = '10px';
+        controlRow.style.margin = '12px 0 4px 0';
+        controlRow.style.padding = '10px';
+        controlRow.style.border = '1px solid #e6e6e6';
+        controlRow.style.borderRadius = '12px';
+        controlRow.style.background = '#f9fbff';
+
+        const filterWrap = document.createElement('div');
+        filterWrap.style.display = 'flex';
+        filterWrap.style.alignItems = 'center';
+        filterWrap.style.gap = '8px';
+        const filterLabel = document.createElement('div');
+        filterLabel.textContent = '筛选轮次：';
+        const filterSelect = document.createElement('select');
+        filterSelect.style.padding = '8px 10px';
+        filterSelect.style.borderRadius = '10px';
+        filterSelect.style.border = '1px solid #e6e6e6';
+        const { todayCount, stageCounts, doneCount } = getStageStats();
+        filterSelect.innerHTML = `
+          <option value="today">今日复习（${todayCount}）</option>
+          <option value="1">复习 1 次（${stageCounts[0] || 0}）</option>
+          <option value="2">复习 2 次（${stageCounts[1] || 0}）</option>
+          <option value="3">复习 3 次（${stageCounts[2] || 0}）</option>
+          <option value="4">复习 4 次（${stageCounts[3] || 0}）</option>
+          <option value="5">复习 5 次（${stageCounts[4] || 0}）</option>
+          <option value="6">复习 6 次（${stageCounts[5] || 0}）</option>
+          <option value="7">复习 7 次（${stageCounts[6] || 0}）</option>
+          <option value="done">复习完毕（${doneCount}）</option>
+        `;
+        filterSelect.value = masteredStageFilter;
+        filterSelect.onchange = () => { masteredStageFilter = filterSelect.value; renderWords(); };
+        filterWrap.appendChild(filterLabel);
+        filterWrap.appendChild(filterSelect);
+        controlRow.appendChild(filterWrap);
+
+        // 复习按钮（按筛选轮次触发）
+        const reviewBtn = document.createElement('button');
+        reviewBtn.textContent = '🎯 复习';
+        reviewBtn.style.background = 'linear-gradient(180deg, #0071e3, #005bb5)';
+        reviewBtn.style.color = '#fff';
+        reviewBtn.style.fontWeight = '700';
+        reviewBtn.style.fontSize = '17px';
+        reviewBtn.style.borderRadius = '14px';
+        reviewBtn.style.boxShadow = '0 6px 20px rgba(0,113,227,0.35)';
+        reviewBtn.style.margin = '0';
+        reviewBtn.style.display = 'inline-block';
+        reviewBtn.style.padding = '14px 30px';
+        reviewBtn.style.cursor = 'pointer';
+        reviewBtn.onmouseenter = () => reviewBtn.style.transform = 'scale(1.05)';
+        reviewBtn.onmouseleave = () => reviewBtn.style.transform = 'none';
+        reviewBtn.onclick = () => {
+          if (masteredStageFilter === 'today') {
+            startMasteredReview(null);
+            return;
+          }
+          if (masteredStageFilter === 'done') { alert('已完全掌握的单词无需再复习'); return; }
+          startMasteredReview(Number(masteredStageFilter));
+        };
+        controlRow.appendChild(reviewBtn);
+        pageActions.appendChild(controlRow);
+      }
+      if (currentView === 'phrase-mastered') {
+        const clearPhraseMasteredBtn = document.createElement('button');
+        clearPhraseMasteredBtn.textContent = '清空已掌握短语';
+        clearPhraseMasteredBtn.onclick = () => {
+          if (!confirm('确定将所有已掌握短语恢复为未掌握吗？')) return;
+          phraseMastered = {}; localStorage.setItem('phraseMastered', JSON.stringify(phraseMastered));
+          renderWords(); updateCounts(); markDirty();
+        };
+        pageActions.appendChild(clearPhraseMasteredBtn);
+      }
+      if (currentView === 'manage') {
+        const addBtn = document.createElement('button');
+        addBtn.textContent = '➕ 新增单词';
+        addBtn.onclick = () => openEdit(null, true);
+        pageActions.appendChild(addBtn);
+      }
+    }
+
+    // ====== 随机抽查功能 ======
+    let masteredReviewList = [];
+    let masteredReviewIndex = 0;
+
+    // 启动抽查模式，显示抽查卡片
+    function startReviewSession(wordArr) {
+      masteredReviewList = wordArr.map(w => getEffectiveWord(w));
+      masteredReviewIndex = 0;
+      openMasteredReviewCards();
+    }
+
+    function openMasteredReviewCards() {
+      if (!masteredReviewList.length) return alert('没有抽查单词。');
+      startStudyTimer(); // 开始学习计时
+      memList = masteredReviewList.slice();
+      memOrder = memList.map((_, i) => i);
+      memIndex = 0;
+      currentView = 'mastered-review';
+      showMemCard();
+
+      // 替换按钮逻辑（仅设置文案，避免与全局 addEventListener 重复触发）
+      const markMasteredBtn = document.getElementById('markMasteredBtn');
+      markMasteredBtn.textContent = '✅ 已掌握';
+      // 重要：不要在这里设置 onclick，保留全局事件监听（根据 currentView 分支处理）
+      markMasteredBtn.onclick = null;
+
+      // 移除之前可能存在的未掌握按钮
+      const controls = document.querySelector('.controls');
+      Array.from(controls.querySelectorAll('.markUnmasteredBtn')).forEach(btn => btn.remove());
+
+      const markUnmasteredBtn = document.createElement('button');
+      markUnmasteredBtn.className = 'btn btn-primary markUnmasteredBtn';
+      markUnmasteredBtn.textContent = '❌ 未掌握';
+      markUnmasteredBtn.onclick = () => {
+        const word = memWordEl.textContent.trim();
+        if (!word) return;
+        incrementReviewCount(word);
+        delete mastered[word];
+        memory[word] = true;
+        saveLS('masteredWords', mastered);
+        saveLS('memoryWords', memory);
+        updateCounts();
+        markDirty();
+        masteredReviewIndex++;
+        if (masteredReviewIndex >= masteredReviewList.length) {
+          alert('🎯 本轮抽查结束！');
+          closeMemoryCards();
+          return;
+        }
+        memIndex = masteredReviewIndex;
+        showMemCard();
+      };
+
+      // 添加“未掌握”按钮
+      controls.appendChild(markUnmasteredBtn);
+
+      memModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* 随机排序 */
+    // randomizeBtn.onclick = () => { randomized = true; renderWords(); };
+
+    /* 渲染列表 + 💪 拿捏角标 */
+    function renderWords() {
+      const isPhrase = isPhraseView();
+      const activeMastered = isPhrase ? phraseMastered : mastered;
+      const activeMemory = isPhrase ? phraseMemory : memory;
+      const q = (searchInput.value || '').toLowerCase();
+      const len = lengthFilter.value;
+      let list = (isPhrase ? phrases : words).filter(w => {
+        const isM = !!activeMastered[w.word];
+        if ((currentView === 'mastered' || currentView === 'phrase-mastered') && !isM) return false;
+        if ((currentView === 'unmastered' || currentView === 'phrase-unmastered') && isM) return false;
+        if ((currentView === 'memory' || currentView === 'phrase-memory') && !activeMemory[w.word]) return false;
+        if (!isPhrase && currentView === 'mastered') {
+          const meta = normalizeMasteredEntry(activeMastered[w.word]);
+          const stageKey = getStageKey(meta);
+          // 默认隐藏拿捏
+          if (stageKey === 'done' && masteredStageFilter !== 'done') return false;
+          if (masteredStageFilter === 'today') {
+            if (stageKey === 'done') return false;
+            if (!isDue(meta)) return false; // 今日需复习
+          } else if (masteredStageFilter === 'done') {
+            if (stageKey !== 'done') return false;
+          } else {
+            // 指定复习次数：显示该轮所有词（含未到期），但排除 done
+            if (stageKey !== masteredStageFilter) return false;
+          }
+        }
+        if (q && !(w.word.toLowerCase().includes(q) || (w.meaning_zh && w.meaning_zh.includes(q)))) return false;
+        if (len && String(w.length) !== String(len)) return false;
+        return true;
+      });
+      if (!isPhrase && currentView === 'mastered') {
+        list.sort((a, b) => {
+          const ma = activeMastered[a.word] || {};
+          const mb = activeMastered[b.word] || {};
+          const ta = ma.masteredAt || 0;
+          const tb = mb.masteredAt || 0;
+          return tb - ta;
+        });
+      } else if (isPhrase) {
+        list.sort((a, b) => {
+          const la = a.length || (a.sourceWord ? a.sourceWord.length : 0);
+          const lb = b.length || (b.sourceWord ? b.sourceWord.length : 0);
+          if (la !== lb) return la - lb;
+          return (a.word || '').localeCompare(b.word || '');
+        });
+      }
+      if (randomized) list = shuffle(list);
+      wordList.classList.toggle('phrase-mode', isPhrase);
+      if (!list.length) {
+        wordList.innerHTML = '<p style="text-align:center;color:#888;margin:36px 0;">未找到匹配的内容。</p>';
+        const aiBtn = document.getElementById('');
+        if (aiBtn) aiBtn.style.display = (currentView === 'memory' || currentView === 'phrase-memory') ? 'block' : 'none';
+        return;
+      }
+      if (isPhrase) {
+        const groups = {};
+        list.forEach(w => {
+          const k = w.sourceWord || '未标记来源';
+          if (!groups[k]) groups[k] = [];
+          groups[k].push(w);
+        });
+        const html = Object.entries(groups).map(([k, arr]) => {
+          const src = k === '未标记来源' ? k : buildSourceTitle(k);
+          return `
+          <div class="phrase-group">
+            <div class="group-actions">
+              <h3>${esc(src)}</h3>
+              ${k === '未标记来源' ? '' : `<button class="btn" data-del-source="${esc(k)}">🗑️ 删除该来源</button>`}
+            </div>
+            <div class="phrase-items">
+              ${arr.map(w => cardHTML(w, true)).join('')}
+            </div>
+          </div>
+        `;
+        }).join('');
+        wordList.innerHTML = html;
+        wordList.querySelectorAll('[data-del-source]').forEach(btn => {
+          btn.onclick = () => {
+            const src = btn.getAttribute('data-del-source');
+            deleteSourcePhrases(src);
+          };
+        });
+      } else {
+        wordList.innerHTML = list.map(w => cardHTML(w, isPhrase)).join('');
+      }
+      attachCardEvents();
+      const aiBtn = document.getElementById('');
+      if (aiBtn) aiBtn.style.display = (currentView === 'memory' || currentView === 'phrase-memory') ? 'block' : 'none';
+    }
+
+    function cardHTML(w, isPhrase = false) {
+      const safeExample = cleanExampleText(w.example);
+      const activeMastered = isPhrase ? phraseMastered : mastered;
+      const activeMemory = isPhrase ? phraseMemory : memory;
+      const activeNotes = isPhrase ? phraseNotes : notes;
+      const isM = !!activeMastered[w.word], isMem = !!activeMemory[w.word];
+      const masteredBadge = (!isPhrase && isM)
+        ? `<div class="badge-group">
+            <div class="corner-label" data-relearn="${esc(w.word)}">重记</div>
+            <div class="corner-label solid" data-done="${esc(w.word)}">拿捏</div>
+           </div>`
+        : (isM ? `<div class="corner-label single" data-unmark="${esc(w.word)}">已掌握</div>` : '');
+      const nianNieBadge = (!isM && (currentView === 'unmastered' || currentView === 'manage' || currentView.startsWith('phrase-'))) ? `<div class="corner-label single" data-mark="${esc(w.word)}">加入待复习</div>` : '';
+      const memIcon = (currentView === 'unmastered' || currentView === 'manage' || currentView.startsWith('phrase-'))
+        ? (isMem ? `<button class="mem active" data-remove="${esc(w.word)}" title="从今日记忆移除">🧠</button>`
+          : `<button class="mem" data-add="${esc(w.word)}" title="加入今日记忆">➕</button>`)
+        : '';
+      const tools = (currentView === 'unmastered' || currentView === 'manage' || currentView.startsWith('phrase-'))
+        ? `<button class="edit" data-edit="${esc(w.word)}" title="编辑">🖋️</button><button class="del" data-del="${esc(w.word)}" title="删除">🗑️</button>`
+        : '';
+      const phon = w.phonetic ? `<div style="color:#666;font-size:13px;margin-top:4px">${esc(w.phonetic)}</div>` : '';
+      const noteStr = activeNotes[w.word] || '';
+      const reviewClass = '';
+      const source = w.sourceWord ? `<div class="row"><strong>来源：</strong><div>${esc(w.sourceWord)}</div></div>` : '';
+      const wordClass = isPhrase ? 'word-main' : 'word-main clickable-word';
+      return `
+  <div class="word-card ${reviewClass}" data-word="${esc(w.word)}">
+    ${masteredBadge || nianNieBadge}
+    <div class="word">
+      <div class="${wordClass}" data-enriched-word="${esc(w.word)}">${esc(w.word)}${phon}</div>
+      <div class="meta-right">
+        ${memIcon}
+        <button class="speak" data-speak="${esc(w.word)}" title="发音">🔊</button>
+        ${tools}
+      </div>
+    </div>
+    <div class="details">
+      <div class="row"><strong>中文：</strong><div>${esc(w.meaning_zh || '')}</div></div>
+      ${source}
+      ${safeExample ? `<div class="row" style="margin-top:6px"><strong>例句：</strong><div>${esc(safeExample)}</div></div>` : ''}
+      <div class="row ai-btn-row" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn aiExampleBtn" data-ai="${esc(w.word)}"
+          style="flex:1;padding:6px 10px;font-size:13px;border-radius:8px;border:1px solid #ddd;cursor:pointer;">
+          🤖 举个例子
+        </button>
+        <button class="btn aiMnemonicBtn" data-ai-mnemonic="${esc(w.word)}"
+          style="flex:1;padding:6px 10px;font-size:13px;border-radius:8px;border:1px solid #ddd;cursor:pointer;">
+          🧠 AI 助记
+        </button>
+      </div>
+${w.mnemonic ? `<div class="row" style="margin-top:6px"><strong>记忆技巧：</strong><div>${esc(w.mnemonic)}</div></div>` : ''}
+      <div class="noteBox">
+        <div style="margin-bottom:6px"><strong>笔记：</strong></div>
+        <textarea data-note="${esc(w.word)}" placeholder="写下你的助记/联想...">${esc(noteStr)}</textarea>
+        <button class="saveNote" data-save="${esc(w.word)}">保存笔记</button>
+      </div>
+    </div>
+  </div>`;
+    }
+
+    // ====== AI 请求封装（支持 mock）======
+    async function requestAIExample(word) {
+      if (AI.mock) {
+        // 本地假数据，不消耗 token
+        await new Promise(r => setTimeout(r, 600));
+        return { example: `This is a mock sentence using "${word}".`, translation: '这是一个模拟例句。' };
+      }
+      const res = await fetch('/userdata/doubao_ai.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ word, mode: 'example' })
+      });
+      return await res.json();
+    }
+    function normalizeAIExampleResponse(data) {
+      if (!data) return { example: "", translation: "" };
+
+      // 1️⃣ 如果 data.example 本身就是一个对象，直接提取
+      if (typeof data.example === "object" && data.example !== null) {
+        return {
+          example: String(data.example.example || data.example.sentence || data.example.en || "").trim(),
+          translation: String(data.example.translation || data.example.zh || data.example.cn || "").trim()
+        };
+      }
+
+      // 2️⃣ 如果是字符串但包含 { 和 }，尝试截取第一个完整 JSON 对象
+      let raw = typeof data.example === "string" ? data.example.trim() : "";
+      if (raw.includes("{") && raw.includes("}")) {
+        try {
+          const firstBrace = raw.indexOf("{");
+          const lastBrace = raw.lastIndexOf("}");
+          const jsonStr = raw.slice(firstBrace, lastBrace + 1);
+          const inner = JSON.parse(jsonStr);
+          if (inner && typeof inner === "object") {
+            return {
+              example: String(inner.example || inner.sentence || inner.en || "").trim(),
+              translation: String(inner.translation || inner.zh || inner.cn || "").trim()
+            };
+          }
+        } catch (e) {
+          console.warn("⚠️ JSON 解析失败:", e.message);
+        }
+      }
+
+      // 3️⃣ choices 格式兜底
+      const choice = data.choices?.[0]?.message?.content;
+      if (choice && typeof choice === "string") {
+        const trimmed = choice.trim();
+        if (trimmed.includes("{") && trimmed.includes("}")) {
+          try {
+            const firstBrace = trimmed.indexOf("{");
+            const lastBrace = trimmed.lastIndexOf("}");
+            const jsonStr = trimmed.slice(firstBrace, lastBrace + 1);
+            const inner = JSON.parse(jsonStr);
+            return {
+              example: String(inner.example || inner.sentence || inner.en || "").trim(),
+              translation: String(inner.translation || inner.zh || inner.cn || "").trim()
+            };
+          } catch (_) { }
+        }
+        return { example: trimmed, translation: "" };
+      }
+
+      // 4️⃣ 普通情况兜底
+      return {
+        example: String(data.example || "").trim(),
+        translation: String(data.translation || "").trim()
+      };
+    }
+    async function requestAIMnemonic(word) {
+      if (AI.mock) {
+        await new Promise(r => setTimeout(r, 600));
+        return { mnemonic: `Mock 记忆技巧：将 "${word}" 拆分联想，快速记忆。` };
+      }
+      const res = await fetch('/userdata/doubao_ai.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ word, mode: 'mnemonic' })
+      });
+      return await res.json();
+    }
+
+    function attachCardEvents() {
+      const isPhrase = isPhraseView();
+      wordList.querySelectorAll('.word-card').forEach(card => {
+        const speakBtn = card.querySelector('[data-speak]');
+        const addBtn = card.querySelector('[data-add]');
+        const remBtn = card.querySelector('[data-remove]');
+        const badgeUnmark = card.querySelector('[data-unmark]');
+        const badgeRelearn = card.querySelector('[data-relearn]');
+        const badgeDone = card.querySelector('[data-done]');
+        const badgeMark = card.querySelector('[data-mark]');
+        const editBtn = card.querySelector('[data-edit]');
+        const delBtn = card.querySelector('[data-del]');
+        const saveBtn = card.querySelector('[data-save]');
+        const details = card.querySelector('.details');
+
+        const wordMain = card.querySelector('[data-enriched-word]');
+        if (wordMain) {
+          wordMain.onclick = (e) => {
+            e.stopPropagation();
+            if (isPhraseView()) return;
+            const w = wordMain.getAttribute('data-enriched-word');
+            openEnrichedModal(w);
+          };
+        }
+
+        if (speakBtn) speakBtn.onclick = ev => { ev.stopPropagation(); speak(speakBtn.getAttribute('data-speak')); };
+        if (addBtn) addBtn.onclick = ev => { ev.stopPropagation(); addToMemory(addBtn.getAttribute('data-add')); };
+        if (remBtn) remBtn.onclick = ev => { ev.stopPropagation(); removeFromMemory(remBtn.getAttribute('data-remove')); };
+        if (badgeUnmark) badgeUnmark.onclick = ev => { ev.stopPropagation(); if (confirm('将此单词标记为未掌握吗？')) unmarkMastered(badgeUnmark.getAttribute('data-unmark')); };
+        if (badgeRelearn) badgeRelearn.onclick = ev => { ev.stopPropagation(); relearnWord(badgeRelearn.getAttribute('data-relearn')); };
+        if (badgeDone) badgeDone.onclick = ev => { ev.stopPropagation(); markMasteredDone(badgeDone.getAttribute('data-done')); };
+        if (badgeMark) badgeMark.onclick = ev => { ev.stopPropagation(); markMastered(badgeMark.getAttribute('data-mark')); };
+        if (editBtn) editBtn.onclick = ev => { ev.stopPropagation(); openEdit(editBtn.getAttribute('data-edit')); };
+        if (delBtn) delBtn.onclick = ev => { ev.stopPropagation(); delWord(delBtn.getAttribute('data-del')); };
+        if (saveBtn) saveBtn.onclick = ev => {
+          ev.stopPropagation();
+          const w = saveBtn.getAttribute('data-save');
+          const ta = card.querySelector('textarea[data-note="' + css(w) + '"]');
+          const activeNotes = isPhrase ? phraseNotes : notes;
+          activeNotes[w] = ta.value || '';
+          localStorage.setItem(isPhrase ? 'phraseNotes' : 'notes', JSON.stringify(activeNotes));
+          alert('备注已保存'); markDirty();
+        };
+
+        // AI 生成例句按钮事件（去除确认弹窗，仅限制次数/Mock）
+        const aiBtn = card.querySelector('.aiExampleBtn');
+        // 按钮文字兼容（如果有历史残留，也统一替换）
+        if (aiBtn && (aiBtn.innerText === '🤖 AI 生成例句' || aiBtn.textContent === '🤖 AI 生成例句')) {
+          aiBtn.innerText = '🤖 举个例子';
+        }
+        if (aiBtn) aiBtn.onclick = async ev => {
+          ev.stopPropagation();
+          const word = aiBtn.getAttribute('data-ai');
+          // 次数限制
+          let used = getAiCount();
+          if (!AI.mock && used >= AI.dailyLimit) {
+            alert(`今天测试次数已达上限（${AI.dailyLimit} 次）。可开启“测试模式”进行离线验证。`);
+            return;
+          }
+          aiBtn.disabled = true;
+          const oldText = aiBtn.textContent;
+          aiBtn.textContent = AI.mock ? '🧪 本地模拟...' : '🤖 正在生成...';
+          try {
+            let data = await requestAIExample(word);
+            const norm = normalizeAIExampleResponse(data);
+            // 用 norm 覆盖 data，确保后续渲染拿到正确字段
+            data = { example: norm.example, translation: norm.translation };
+            // --- 新逻辑 begin: 更健壮的 DOM 操作与转义（把例句插到按钮行上方） ---
+            const details = card.querySelector('.details');
+
+            // 优先把“例句”行插入到 .ai-btn-row 之前，找不到则插到 .noteBox 之前，最后才追加到末尾
+            let exRow = details.querySelector('.row.example-row');
+            if (!exRow) {
+              exRow = document.createElement('div');
+              exRow.className = 'row example-row';
+              exRow.style.marginTop = '6px';
+
+              const aiRow = details.querySelector('.ai-btn-row');
+              const noteBox = details.querySelector('.noteBox');
+              if (aiRow) {
+                details.insertBefore(exRow, aiRow);      // 放在按钮行上面
+              } else if (noteBox) {
+                details.insertBefore(exRow, noteBox);    // 兜底：放在笔记前面
+              } else {
+                details.appendChild(exRow);              // 实在找不到就放最后
+              }
+            }
+
+            // 使用 esc() 进行转义，防止异常字符导致渲染失败
+            // 覆盖逻辑：每次都先清空再赋新内容
+            const exText = (data && data.example) ? esc(data.example) : '';
+            const zhText = (data && data.translation) ? esc(data.translation) : '';
+            // 彻底清除旧内容再显示新内容，避免重复
+            // 先清空
+            exRow.textContent = "";
+            // 再赋值新内容
+            if (exText) {
+              exRow.innerHTML = `<strong>例句：</strong><div>${exText}${zhText ? `<br><span style="color:#666;">（${zhText}）</span>` : ''}</div>`;
+            } else if (data && data.error) {
+              exRow.innerHTML = `<strong>例句：</strong><div>⚠️ ${esc(data.error)}</div>`;
+            } else {
+              exRow.innerHTML = `<strong>例句：</strong><div>生成失败</div>`;
+            }
+
+            // 同步保存
+            const item = getEffectiveWord(word);
+            if (data.example) {
+              item.example = data.example;
+            }
+            custom[word] = item;
+            localStorage.setItem('customWords', JSON.stringify(custom));
+            markDirty();
+            if (!AI.mock) incAiCount();
+            // --- 新逻辑 end ---
+          } catch (err) {
+            console.error('AI 生成例句失败:', err);
+            aiBtn.textContent = '❌ 生成失败';
+            setTimeout(() => { aiBtn.textContent = oldText; aiBtn.disabled = false; }, 2000);
+            return;
+          }
+          aiBtn.textContent = oldText;
+          aiBtn.disabled = false;
+        };
+
+        // AI 生成记忆技巧按钮事件（去除确认弹窗，仅限制次数/Mock）
+        const aiMnemonicBtn = card.querySelector('.aiMnemonicBtn');
+        // 按钮文字兼容（如果有历史残留，也统一替换）
+        if (aiMnemonicBtn && (aiMnemonicBtn.innerText === '🧠 AI 生成记忆技巧' || aiMnemonicBtn.textContent === '🧠 AI 生成记忆技巧')) {
+          aiMnemonicBtn.innerText = '🧠 AI 助记';
+        }
+        if (aiMnemonicBtn) aiMnemonicBtn.onclick = async ev => {
+          ev.stopPropagation();
+          const word = aiMnemonicBtn.getAttribute('data-ai-mnemonic');
+          // 次数限制
+          let used = getAiCount();
+          if (!AI.mock && used >= AI.dailyLimit) {
+            alert(`今天测试次数已达上限（${AI.dailyLimit} 次）。可开启“测试模式”进行离线验证。`);
+            return;
+          }
+          aiMnemonicBtn.disabled = true;
+          const oldText = aiMnemonicBtn.textContent;
+          aiMnemonicBtn.textContent = AI.mock ? '🧪 本地模拟...' : '🧠 正在生成...';
+          try {
+            const data = await requestAIMnemonic(word);
+            // 兼容更多返回格式
+            console.log('AI mnemonic返回数据:', data);
+            let output = (data?.mnemonic || data?.content || data?.text || data?.choices?.[0]?.message?.content || '').trim();
+            if (!output && typeof data?.example === 'string') {
+              try {
+                // 尝试解析嵌套 JSON 字符串
+                const inner = JSON.parse(data.example);
+                output = (inner?.mnemonic || inner?.content || inner?.example || '').trim();
+              } catch (e) {
+                // 如果不是 JSON，就直接取原始字符串
+                output = data.example.trim();
+              }
+            }
+            if (!output) throw new Error('AI 返回内容为空');
+
+            // --- 新逻辑：显示并自动保存到笔记 ---
+            const details = card.querySelector('.details');
+            // 若页面上已有“记忆技巧”行，更新内容，否则创建新行并插入到 ai-btn-row 上方
+            let mnemonicRow = details.querySelector('.row.mnemonic-row');
+            if (!mnemonicRow) {
+              mnemonicRow = document.createElement('div');
+              mnemonicRow.className = 'row mnemonic-row';
+              mnemonicRow.style.marginTop = '6px';
+              const aiRow = details.querySelector('.ai-btn-row');
+              if (aiRow) details.insertBefore(mnemonicRow, aiRow);
+              else details.appendChild(mnemonicRow);
+            }
+            mnemonicRow.innerHTML = `<strong>记忆技巧：</strong><div>${esc(output)}</div>`;
+            // 自动写入到笔记中
+            const ta = details.querySelector(`textarea[data-note="${css(word)}"]`);
+            if (ta) {
+              const prev = ta.value ? ta.value + '\n' : '';
+              ta.value = prev + output;
+              notes[word] = ta.value;
+              localStorage.setItem('notes', JSON.stringify(notes));
+            }
+            // --- 其余逻辑保持不变 ---
+            const item = getEffectiveWord(word);
+            item.mnemonic = output;
+            custom[word] = item;
+            localStorage.setItem('customWords', JSON.stringify(custom));
+            renderWords();
+            markDirty();
+            if (!AI.mock) incAiCount();
+          } catch (err) {
+            console.error('AI 生成记忆技巧失败:', err);
+            aiMnemonicBtn.textContent = '❌ 生成失败';
+            setTimeout(() => { aiMnemonicBtn.textContent = oldText; aiMnemonicBtn.disabled = false; }, 2000);
+            return;
+          }
+          aiMnemonicBtn.textContent = oldText;
+          aiMnemonicBtn.disabled = false;
+        };
+      });
+    }
+
+    /* —— 记忆池 —— */
+    function addToMemory(w) {
+      const isPhrase = isPhraseView();
+      const mem = isPhrase ? phraseMemory : memory;
+      if (mem[w]) return alert('已在今日记忆');
+      mem[w] = true;
+      localStorage.setItem(isPhrase ? 'phraseMemory' : 'memoryWords', JSON.stringify(mem));
+      renderWords(); updateCounts(); markDirty();
+    }
+    function removeFromMemory(w) {
+      const isPhrase = isPhraseView();
+      const mem = isPhrase ? phraseMemory : memory;
+      if (!mem[w]) return;
+      delete mem[w];
+      localStorage.setItem(isPhrase ? 'phraseMemory' : 'memoryWords', JSON.stringify(mem));
+      renderWords(); updateCounts(); markDirty();
+    }
+
+    /* —— 已掌握（含💪 拿捏） —— */
+    function markMastered(w) {
+      const isPhrase = isPhraseView();
+      const mem = isPhrase ? phraseMemory : memory;
+      resetMasteredProgress(w, isPhrase);
+      if (mem[w]) { delete mem[w]; localStorage.setItem(isPhrase ? 'phraseMemory' : 'memoryWords', JSON.stringify(mem)); }
+      renderWords(); updateCounts(); markDirty();
+    }
+    function unmarkMastered(w) {
+      const isPhrase = isPhraseView();
+      const m = isPhrase ? phraseMastered : mastered;
+      delete m[w];
+      localStorage.setItem(isPhrase ? 'phraseMastered' : 'masteredWords', JSON.stringify(m));
+      renderWords(); updateCounts(); markDirty();
+    }
+    function relearnWord(w) {
+      // 从待复习列表放回今日记忆
+      unmarkMastered(w);
+      const mem = memory;
+      mem[w] = true;
+      localStorage.setItem('memoryWords', JSON.stringify(mem));
+      renderWords(); updateCounts(); markDirty();
+    }
+    function markMasteredDone(w) {
+      const now = Date.now();
+      const meta = normalizeMasteredEntry(mastered[w], now) || { masteredAt: now, reviewIndex: 0, lastReviewAt: null };
+      meta.reviewIndex = REVIEW_SCHEDULE_DAYS.length;
+      meta.lastReviewAt = now;
+      mastered[w] = meta;
+      localStorage.setItem('masteredWords', JSON.stringify(mastered));
+      renderWords(); updateCounts(); markDirty();
+    }
+
+    /* —— 编辑（简易弹窗） —— */
+    const editModal = (() => {
+      const modal = document.createElement('div');
+      modal.className = 'modal'; modal.style.display = 'none';
+      modal.innerHTML = `
+    <div class="card" style="gap:14px;">
+      <button class="closeX" data-close>×</button>
+      <h3 style="margin:0 0 6px 0">编辑单词</h3>
+      <div class="controls" style="justify-content:stretch;flex-direction:column;align-items:stretch">
+        <label>单词 <input id="e_word" style="width:100%;border:1px solid #e6e6e6;border-radius:10px;padding:8px"></label>
+        <label>音标 <input id="e_ph" style="width:100%;border:1px solid #e6e6e6;border-radius:10px;padding:8px"></textarea></label>
+        <label>中文释义 <textarea id="e_mean" rows="3" style="width:100%;border:1px solid #e6e6e6;border-radius:10px;padding:8px"></textarea></label>
+        <label>例句 <textarea id="e_ex" rows="3" style="width:100%;border:1px solid #e6e6e6;border-radius:10px;padding:8px"></textarea></label>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" data-close>取消</button>
+          <button class="btn btn-primary" id="e_save">保存</button>
+        </div>
+      </div>
+    </div>`;
+      document.body.appendChild(modal);
+      return modal;
+    })();
+    let editOriginalKey = null;
+    function openEdit(wordKey, isNew = false) {
+      editOriginalKey = isNew ? null : wordKey;
+      const cur = isNew ? { word: '', phonetic: '', meaning_zh: '', example: '' } : getEffectiveWord(wordKey);
+      editModal.style.display = 'flex'; document.body.style.overflow = 'hidden';
+      editModal.querySelector('#e_word').value = cur.word || '';
+      editModal.querySelector('#e_ph').value = cur.phonetic || '';
+      editModal.querySelector('#e_mean').value = cur.meaning_zh || '';
+      editModal.querySelector('#e_ex').value = cur.example || '';
+    }
+    editModal.addEventListener('click', (e) => {
+      if (e.target.dataset.close !== undefined || e.target === editModal) { editModal.style.display = 'none'; document.body.style.overflow = ''; }
+    });
+    editModal.querySelector('#e_save').onclick = () => {
+      const newW = editModal.querySelector('#e_word').value.trim();
+      if (!newW) { alert('单词不能为空'); return; }
+      const obj = {
+        word: newW,
+        phonetic: editModal.querySelector('#e_ph').value.trim(),
+        meaning_zh: editModal.querySelector('#e_mean').value.trim(),
+        example: editModal.querySelector('#e_ex').value.trim(),
+        length: newW.length,
+        _old: editOriginalKey !== newW ? editOriginalKey : null
+      };
+      if (obj._old && obj._old !== newW) {
+        if (mastered[obj._old]) { delete mastered[obj._old]; mastered[newW] = true; saveLS('masteredWords', mastered); }
+        if (memory[obj._old]) { delete memory[obj._old]; memory[newW] = true; saveLS('memoryWords', memory); }
+        if (notes[obj._old]) { notes[newW] = notes[obj._old]; delete notes[obj._old]; saveLS('notes', notes); }
+        deleted[obj._old] = true;
+      }
+      custom[newW] = obj;
+      if (obj._old && custom[obj._old]) delete custom[obj._old];
+      saveLS('customWords', custom);
+      saveLS('deletedWords', deleted);
+      rebuildWords(); renderWords(); updateCounts();
+      editModal.style.display = 'none'; document.body.style.overflow = '';
+      markDirty();
+    };
+
+    /* —— 删除 —— */
+    function delWord(w) {
+      if (!confirm(`确定删除单词 ${w} 吗？此操作不可恢复`)) return;
+      if (isPhraseView()) {
+        const key = String(w || '').toLowerCase();
+        phraseDeleted[key] = true;
+        if (phraseMastered[w]) delete phraseMastered[w];
+        if (phraseMemory[w]) delete phraseMemory[w];
+        if (phraseNotes[w]) delete phraseNotes[w];
+        localStorage.setItem('phraseDeleted', JSON.stringify(phraseDeleted));
+        localStorage.setItem('phraseMastered', JSON.stringify(phraseMastered));
+        localStorage.setItem('phraseMemory', JSON.stringify(phraseMemory));
+        localStorage.setItem('phraseNotes', JSON.stringify(phraseNotes));
+        buildPhrases(); renderWords(); updateCounts(); markDirty();
+      } else {
+        deleted[w] = true;
+        if (mastered[w]) delete mastered[w];
+        if (memory[w]) delete memory[w];
+        if (notes[w]) delete notes[w];
+        if (custom[w]) delete custom[w];
+        saveLS('deletedWords', deleted);
+        saveLS('masteredWords', mastered);
+        saveLS('memoryWords', memory);
+        saveLS('notes', notes);
+        saveLS('customWords', custom);
+        rebuildWords(); renderWords(); updateCounts();
+        markDirty();
+      }
+    }
+
+    function deleteSourcePhrases(src) {
+      if (!src) return;
+      if (!confirm(`确定删除来源「${src}」下的所有短语/搭配吗？`)) return;
+      phrases.forEach(p => {
+        if (p.sourceWord === src) {
+          const key = (p.word || '').toLowerCase();
+          phraseDeleted[key] = true;
+          if (phraseMastered[p.word]) delete phraseMastered[p.word];
+          if (phraseMemory[p.word]) delete phraseMemory[p.word];
+          if (phraseNotes[p.word]) delete phraseNotes[p.word];
+        }
+      });
+      localStorage.setItem('phraseDeleted', JSON.stringify(phraseDeleted));
+      localStorage.setItem('phraseMastered', JSON.stringify(phraseMastered));
+      localStorage.setItem('phraseMemory', JSON.stringify(phraseMemory));
+      localStorage.setItem('phraseNotes', JSON.stringify(phraseNotes));
+      buildPhrases(); renderWords(); updateCounts(); markDirty();
+    }
+
+    /* ========= 记忆卡片模式 ========= */
+    function openMemoryCards() {
+      showMeaning = true; // 默认展示释义与笔记
+      const isPhrase = currentView === 'phrase-memory';
+      const memMap = isPhrase ? phraseMemory : memory;
+      const dataset = isPhrase ? phrases : words;
+      const keys = Object.keys(memMap).filter(k => dataset.find(w => w.word === k));
+      memList = dataset.filter(w => keys.includes(w.word));
+      if (!memList.length) { alert('今日记忆为空，请先添加内容'); return; }
+      memOrder = memList.map((_, i) => i);
+      memIndex = 0;
+      showMemCard();
+      memModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      startStudyTimer(); // ⏱️ 开始计时
+    }
+    function closeMemoryCards() { stopStudyTimer(); memModal.style.display = 'none'; document.body.style.overflow = ''; }
+    memClose.onclick = closeMemoryCards;
+    memModal.addEventListener('click', (e) => { if (e.target === memModal) closeMemoryCards(); });
+
+    function showMemCard() {
+      // 在已掌握抽查模式，每张卡片默认隐藏释义，提升自测效果
+      if (currentView === 'mastered-review') {
+        showMeaning = false;
+      }
+      if (!memList.length) { closeMemoryCards(); return; }
+      // 安全检查，确保索引正确
+      if (memIndex < 0) memIndex = 0;
+      if (memIndex >= memOrder.length) memIndex = memOrder.length - 1;
+      const idx = memOrder[memIndex];
+      const entry = memList[idx];
+      const isPhrase = currentView === 'phrase-memory' || currentView === 'phrase-unmastered' || currentView === 'phrase-mastered';
+      memWordEl.textContent = entry.word;
+      memPhoneticEl.textContent = entry.phonetic || '';
+      memWordEl.style.cursor = isPhrase ? 'default' : 'pointer';
+      const activeNotes = isPhrase ? phraseNotes : notes;
+      const noteStr = activeNotes[entry.word] || '';
+      const noteBlock = `<div class="mem-note"><strong>笔记：</strong><textarea class="mem-note-input" data-word="${esc(entry.word)}" placeholder="记录你的助记..." rows="5">${esc(noteStr)}</textarea></div>`;
+      memExplainEl.innerHTML = `<div><strong>中文：</strong>${esc(entry.meaning_zh || '')}</div>${entry.example ? `<div style="margin-top:8px;"><strong>例句：</strong>${esc(entry.example)}</div>` : ''}${noteBlock}`;
+      // 笔记自动保存
+      const noteInput = memExplainEl.querySelector('.mem-note-input');
+      if (noteInput) {
+        noteInput.oninput = () => {
+          const word = noteInput.getAttribute('data-word');
+          const activeNotes = isPhraseView() ? phraseNotes : notes;
+          activeNotes[word] = noteInput.value;
+          localStorage.setItem(isPhraseView() ? 'phraseNotes' : 'notes', JSON.stringify(activeNotes));
+          markDirty();
+        };
+      }
+      // 记忆卡片释义显示切换
+      if (showMeaning) {
+        memExplainEl.style.display = 'block';
+        memExplainEl.classList.add('fadeIn');
+      } else {
+        memExplainEl.style.display = 'none';
+        memExplainEl.classList.remove('fadeIn');
+      }
+      memCountLabel.textContent = `${memIndex + 1} / ${memList.length}`;
+      // 切换按钮文案
+      if (toggleMeaningBtn) {
+        toggleMeaningBtn.textContent = showMeaning ? '隐藏释义' : '显示释义';
+      }
+      speak(entry.word);
+    }
+    prevBtn.onclick = () => { if (!memList.length) return; memIndex = (memIndex - 1 + memList.length) % memList.length; showMemCard(); };
+    nextBtn.onclick = () => { if (!memList.length) return; memIndex = (memIndex + 1) % memList.length; showMemCard(); };
+    // 释义切换按钮逻辑
+    toggleMeaningBtn.onclick = () => {
+      showMeaning = !showMeaning;
+      toggleMeaningBtn.textContent = showMeaning ? '隐藏释义' : '显示释义';
+      memExplainEl.style.display = showMeaning ? 'block' : 'none';
+      if (showMeaning) memExplainEl.classList.add('fadeIn');
+      else memExplainEl.classList.remove('fadeIn');
+    };
+    shuffleCards.onclick = () => { memOrder = shuffle(memOrder); memIndex = 0; showMemCard(); };
+
+    // ====== 记忆卡片额外按钮逻辑 ======
+    // 🔈 朗读按钮
+    document.getElementById('memSpeakBtn').addEventListener('click', () => {
+      const word = memWordEl.textContent.trim();
+      if (word) speak(word);
+    });
+    memWordEl.addEventListener('click', () => {
+      const word = memWordEl.textContent.trim();
+      if (!word) return;
+      if (currentView && currentView.startsWith('phrase')) return;
+      openEnrichedModal(word);
+    });
+
+    // ✅ 标记为已掌握按钮（无确认弹窗）
+    document.getElementById('markMasteredBtn').addEventListener('click', () => {
+      const word = memWordEl.textContent.trim();
+      if (!word) return;
+      const isPhrase = currentView === 'phrase-memory' || currentView === 'phrase-unmastered' || currentView === 'phrase-mastered';
+      const activeMastered = isPhrase ? phraseMastered : mastered;
+      const activeMemory = isPhrase ? phraseMemory : memory;
+      // 在已掌握抽查模式，第一次点击只揭示释义，第二次才真正计为已掌握/下一张
+      if (currentView === 'mastered-review' && !showMeaning) {
+        showMeaning = true;
+        memExplainEl.style.display = 'block';
+        memExplainEl.classList.add('fadeIn');
+        if (toggleMeaningBtn) toggleMeaningBtn.textContent = '隐藏释义';
+        return;
+      }
+      if (!isPhrase) incrementReviewCount(word);
+      if (currentView === 'mastered-review') {
+        recordReviewProgress(word, isPhrase);
+      } else {
+        resetMasteredProgress(word, isPhrase);
+      }
+      if (activeMemory[word]) delete activeMemory[word];
+      localStorage.setItem(isPhrase ? 'phraseMemory' : 'memoryWords', JSON.stringify(activeMemory));
+      // 区分模式：如果是“随机抽查”，采用特殊流程；否则为普通记忆卡片
+      if (currentView === 'mastered-review') {
+        masteredReviewIndex++;
+        if (masteredReviewIndex >= masteredReviewList.length) {
+          alert('🎉 本轮抽查完成！');
+          closeMemoryCards();
+          updateCounts();
+          markDirty();
+          return;
+        }
+        memIndex = masteredReviewIndex;
+        showMemCard();
+      } else {
+        memList = memList.filter(w => !activeMastered[w.word]);
+        memOrder = memOrder.filter(i => memList[i]);
+        if (memList.length === 0) {
+          alert('🎉 今日记忆全部掌握！');
+          closeMemoryCards();
+        } else {
+          memIndex = memIndex % memList.length;
+          showMemCard();
+        }
+        updateCounts();
+        markDirty();
+      }
+    });
+
+    /* 键盘快捷 */
+    window.addEventListener('keydown', (e) => {
+      if (memModal.style.display !== 'flex') return;
+      if (['INPUT', 'TEXTAREA'].includes((document.activeElement || {}).tagName)) return;
+      switch (e.key) {
+        case 'ArrowLeft': e.preventDefault(); prevBtn.click(); break;
+        case 'ArrowRight': e.preventDefault(); nextBtn.click(); break;
+        case 'ArrowUp': e.preventDefault(); shuffleCards.click(); break;
+        case 'ArrowDown': e.preventDefault(); revealBtn.click(); break;
+        case 'Escape': e.preventDefault(); closeMemoryCards(); break;
+      }
+    });
+
+    /* ========= 学习时长 ========= */
+    const STUDY_KEY = 'studyTimeV2';
+    let studyTimer = null;
+    let sessionActive = false;
+    function todayKey() { return new Date().toISOString().slice(0, 10); }
+    function getStudy() { try { const obj = JSON.parse(localStorage.getItem(STUDY_KEY) || '{}'); const byDate = obj.byDate && typeof obj.byDate === 'object' ? obj.byDate : {}; const total = Object.values(byDate).reduce((a, b) => a + Number(b || 0), 0); return { byDate, total }; } catch { return { byDate: {}, total: 0 }; } }
+    function setStudy(next) { const byDate = next.byDate && typeof next.byDate === 'object' ? next.byDate : {}; const total = Object.values(byDate).reduce((a, b) => a + Number(b || 0), 0); localStorage.setItem(STUDY_KEY, JSON.stringify({ byDate, total })); renderStudyTime(); markDirty(); }
+    function renderStudyTime(dataFromCloud) {
+      const data = dataFromCloud || getStudy();
+      const today = todayKey();
+      const todayMin = Number((data.byDate && data.byDate[today]) || 0);
+      const totalMin = Number(data.total || 0);
+      const block = document.getElementById('studyTimeDisplay');
+      if (block) block.textContent = `⏱️ 今日学习：${todayMin} 分钟 ｜ 累计学习：${totalMin} 分钟`;
+      if (calendarModal.style.display === 'flex') {
+        const ym = calTitle.textContent || '';
+        const [y, m] = ym.split('-').map(v => parseInt(v, 10));
+        if (y && m) renderCalendar(y, m);
+      }
+    }
+    function startStudyTimer() {
+      if (sessionActive) return;
+      sessionActive = true;
+      if (studyTimer) clearInterval(studyTimer);
+      studyTimer = setInterval(() => {
+        if (!sessionActive) return;
+        const data = getStudy();
+        const key = todayKey();
+        data.byDate[key] = Number(data.byDate[key] || 0) + 1;
+        setStudy(data);
+      }, 60000);
+      renderStudyTime();
+    }
+    function stopStudyTimer() {
+      sessionActive = false;
+      if (studyTimer) { clearInterval(studyTimer); studyTimer = null; }
+      renderStudyTime();
+      markDirty();
+    }
+    clearStudyBtn.onclick = () => {
+      if (!confirm('确定要清空所有学习时长数据吗？')) return;
+      if (!confirm('请再次确认：此操作不可恢复。')) return;
+      localStorage.removeItem(STUDY_KEY);
+      renderStudyTime();
+      markDirty();
+      alert('已清空所有学习时长数据');
+    };
+
+    /* ========= 日历 ========= */
+    function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+    function renderCalendar(y, m) {
+      const now = new Date();
+      const isThisMonth = (y === now.getFullYear() && m === now.getMonth() + 1);
+      calTitle.textContent = `${y}-${String(m).padStart(2, '0')}`;
+      calGrid.innerHTML = '';
+      const study = getStudy();
+      const total = daysInMonth(y, m);
+      for (let d = 1; d <= total; d++) {
+        const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const min = Number((study.byDate && study.byDate[key]) || 0);
+        const intensity = Math.min(1, min / 60);
+        const cell = document.createElement('div');
+        cell.className = 'cal-day' + (isThisMonth && d === now.getDate() ? ' today' : '');
+        cell.innerHTML = `<div class="d">${m}/${d}</div><div class="bar" style="opacity:${0.25 + 0.75 * intensity}"></div><div class="min">${min ? (min + ' 分钟') : ''}</div>`;
+        calGrid.appendChild(cell);
+      }
+    }
+    openCalendarBtn.onclick = () => {
+      const now = new Date();
+      renderCalendar(now.getFullYear(), now.getMonth() + 1);
+      calendarModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    };
+    calClose.onclick = () => { calendarModal.style.display = 'none'; document.body.style.overflow = ''; };
+    calPrev.onclick = () => { const [y, m] = calTitle.textContent.split('-').map(n => parseInt(n, 10)); const dt = new Date(y, m - 2, 1); renderCalendar(dt.getFullYear(), dt.getMonth() + 1); };
+    calToday.onclick = () => { const n = new Date(); renderCalendar(n.getFullYear(), n.getMonth() + 1); };
+    calNext.onclick = () => { const [y, m] = calTitle.textContent.split('-').map(n => parseInt(n, 10)); const dt = new Date(y, m, 1); renderCalendar(dt.getFullYear(), dt.getMonth() + 1); };
+
+    /* ========= 备份/导出 ========= */
+    backupBtn.onclick = () => { saveCloudBackup(); alert('已上传云端备份'); };
+    exportJsonBtn.onclick = () => {
+      const map = {};
+      baseWords.forEach(w => { if (!deleted[w.word]) map[w.word] = { ...w }; });
+      Object.values(custom).forEach(ov => {
+        if (ov._old && map[ov._old]) delete map[ov._old];
+        map[ov.word] = {
+          word: ov.word, phonetic: ov.phonetic || '', meaning_zh: ov.meaning_zh || '',
+          example: ov.example || '', length: ov.length || (ov.word ? ov.word.length : 0)
+        };
+      });
+      const out = Object.values(map).sort((a, b) => a.word.localeCompare(b.word));
+      downloadJSON(out, '高考英语3500词汇_修订版.json');
+      alert('已导出修改后的词库 JSON，请用它覆盖源文件。');
+    };
+
+    /* ========= 自动云同步 ========= */
+    let syncTimer = null;
+    function autoSaveToCloud() { clearTimeout(syncTimer); syncTimer = setTimeout(() => { console.log("🌀 自动触发云端备份..."); saveCloudBackup(); }, 8000); }
+    function markDirty() { localStorage.setItem('lastEdit', Date.now()); autoSaveToCloud(); }
+    setInterval(async () => {
+      try {
+        const res = await fetch('/userdata/vocab_backup.json?_=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        const remoteSync = data.lastSync || 0;
+        const localSync = Number(localStorage.getItem('lastSync') || 0);
+        if (remoteSync > localSync) {
+          console.log("🔄 检测到云端更新，重新加载数据...");
+          await loadBackupData();
+          renderStudyTime();
+          updateCounts();
+          if (wordPage.style.display === 'block') renderWords();
+        }
+      } catch (err) { console.warn("⚠️ 云端检查失败：", err.message); }
+    }, 30000);
+
+    function collectBackupData() {
+      return {
+        masteredWords: mastered, memoryWords: memory, notes, customWords: custom, deletedWords: deleted,
+        phraseMastered, phraseMemory, phraseNotes, phraseDeleted,
+        reviewStats,
+        studyTimeV2: getStudy(), meta: { exportedAt: new Date().toISOString() }
+      };
+    }
+    async function saveCloudBackup() {
+      const backup = collectBackupData();
+      backup.lastSync = Date.now();
+      localStorage.setItem('lastSync', backup.lastSync);
+      try {
+        const res = await fetch('/userdata/save_backup.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(backup)
+        });
+        const r = await res.json();
+        console.log("✅ 云端备份成功:", r.message || '');
+      } catch (err) { console.error("❌ 云端备份失败:", err); }
+    }
+    async function loadBackupData() {
+      try {
+        const res = await fetch('/userdata/load_backup.php?_=' + Date.now());
+        if (!res.ok) throw new Error('无法访问云端备份');
+        const data = await res.json();
+        const mergeLower = (localObj, remoteObj) => {
+          const out = { ...(localObj || {}) };
+          Object.entries(remoteObj || {}).forEach(([k, v]) => { out[String(k).toLowerCase()] = v; });
+          return out;
+        };
+        if (data.masteredWords) mastered = data.masteredWords;
+        if (data.memoryWords) memory = data.memoryWords;
+        if (data.notes) notes = data.notes;
+        if (data.customWords) custom = data.customWords;
+        if (data.deletedWords) deleted = data.deletedWords;
+        phraseMastered = mergeLower(phraseMastered, data.phraseMastered || {});
+        phraseMemory = mergeLower(phraseMemory, data.phraseMemory || {});
+        phraseNotes = mergeLower(phraseNotes, data.phraseNotes || {});
+        phraseDeleted = mergeLower(phraseDeleted, data.phraseDeleted || {});
+        if (data.reviewStats) {
+          reviewStats = { ...reviewStats, ...data.reviewStats };
+        }
+
+        ensureMasteredState();
+        localStorage.setItem('masteredWords', JSON.stringify(mastered));
+        localStorage.setItem('memoryWords', JSON.stringify(memory));
+        localStorage.setItem('notes', JSON.stringify(notes));
+        localStorage.setItem('customWords', JSON.stringify(custom));
+        localStorage.setItem('deletedWords', JSON.stringify(deleted));
+        localStorage.setItem('phraseMastered', JSON.stringify(phraseMastered));
+        localStorage.setItem('phraseMemory', JSON.stringify(phraseMemory));
+        localStorage.setItem('phraseNotes', JSON.stringify(phraseNotes));
+        localStorage.setItem('phraseDeleted', JSON.stringify(phraseDeleted));
+        localStorage.setItem('reviewStats', JSON.stringify(reviewStats));
+
+        if (data.studyTimeV2) { localStorage.setItem('studyTimeV2', JSON.stringify(data.studyTimeV2)); renderStudyTime(data.studyTimeV2); }
+        else { renderStudyTime(getStudy()); }
+
+        if (data.lastSync) localStorage.setItem('lastSync', String(data.lastSync));
+        cleanupBadExamples();
+        console.log('✅ 已从云端恢复学习进度');
+      } catch (err) { console.warn('⚠️ 未能加载云端备份：', err.message); }
+    }
+
+    /* ========= 工具 ========= */
+    function shuffle(a) { const arr = a.slice(); for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[arr[i], arr[j]] = [arr[j], arr[i]] } return arr; }
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
+    function css(s) { return String(s || '').replace(/"/g, '\\"'); }
+    function saveLS(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+    async function speak(word) { if (!window.speechSynthesis) return; await new Promise(r => { const v = speechSynthesis.getVoices(); if (v && v.length) return r(); speechSynthesis.onvoiceschanged = () => r(); setTimeout(() => r(), 800); }); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(word); u.lang = 'en-US'; const vs = speechSynthesis.getVoices(); const pref = vs.find(v => v.lang?.startsWith('en-US')) || vs.find(v => v.lang?.startsWith('en-GB')) || vs[0]; if (pref) u.voice = pref; speechSynthesis.speak(u); }
+    function downloadJSON(obj, filename) { const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = filename; document.body.appendChild(link); link.click(); URL.revokeObjectURL(link.href); link.remove(); }
+
+    /* —— 例句安全渲染与清理 —— */
+    function cleanExampleText(t) {
+      const s = String(t || '').trim();
+      if (!s) return '';
+      if (
+        (s.startsWith('{') && s.includes('"error"')) ||
+        /AuthenticationError|invalid api key|unauthori[sz]ed|<html|<\/?br\s*\/?>/i.test(s)
+      ) {
+        return '';
+      }
+      return s;
+    }
+    function cleanupBadExamples() {
+      let changed = false;
+      Object.keys(custom || {}).forEach(k => {
+        const ex = custom[k] && custom[k].example;
+        const safe = cleanExampleText(ex);
+        if (ex && !safe) {
+          custom[k].example = '';
+          changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem('customWords', JSON.stringify(custom));
+      }
+      (baseWords || []).forEach(w => {
+        const safe = cleanExampleText(w.example);
+        if (w.example && !safe) w.example = '';
+      });
+    }
+    /* 额外工具：获取有效单词数据 */
+    function getEffectiveWord(word) {
+      if (custom[word]) return custom[word];
+      const w = words.find(x => x.word === word);
+      return w || { word };
+    }
+
+    /* 新版词库详情获取 */
+    function getEnrichedWord(word) {
+      if (!word) return null;
+      return enrichedMap[word.toLowerCase()] || null;
+    }
+
+    function openEnrichedModal(word) {
+      const data = getEnrichedWord(word);
+      const base = getEffectiveWord(word);
+      enrichedContent.innerHTML = buildEnrichedHTML(data, base);
+      enrichedModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      const editBtn = document.getElementById('enrichedEditBtn');
+      if (editBtn) editBtn.onclick = () => openEnrichedEdit(word, data, base);
+    }
+
+    function closeEnrichedModal() {
+      enrichedModal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    enrichedClose.onclick = closeEnrichedModal;
+    enrichedModal.addEventListener('click', (e) => { if (e.target === enrichedModal) closeEnrichedModal(); });
+
+    function renderList(title, arr, mapper) {
+      if (!arr || !arr.length) return '';
+      const items = arr.map(mapper).filter(Boolean).join('');
+      if (!items) return '';
+      return `<div class="enriched-section"><h4>${esc(title)}</h4>${items}</div>`;
+    }
+
+    function openEnrichedEdit(word, data, base) {
+      data = data || {};
+      const container = document.createElement('div');
+      container.style.width = '100%';
+      container.innerHTML = `
+        <div class="enriched-section" style="margin-top:6px;">
+          <h4>编辑单词</h4>
+          <div class="enriched-item">单词：${esc(word)}</div>
+          <div style="display:grid;gap:10px;margin-top:8px;">
+            <label>音标 <input id="ee_ph" value="${css(data.phonetic || base.phonetic || '')}" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6;font-size:14px;box-sizing:border-box;"></label>
+            <label>核心中文释义 <textarea id="ee_core_cn" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6;font-size:14px;box-sizing:border-box;">${esc(data.core_meaning?.cn || '')}</textarea></label>
+            <label>核心英文释义 <textarea id="ee_core_en" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6;font-size:14px;box-sizing:border-box;">${esc(data.core_meaning?.en || '')}</textarea></label>
+            <label>用法提示（每行一条） <textarea id="ee_usage" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6;font-size:14px;box-sizing:border-box;">${esc((data.usage_tips || []).join('\\n'))}</textarea></label>
+            <label>记忆技巧（每行一条） <textarea id="ee_memory" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6;font-size:14px;box-sizing:border-box;">${esc((data.memory_tips || []).join('\\n'))}</textarea></label>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+            <button class="btn" id="ee_cancel">取消</button>
+            <button class="btn btn-primary" id="ee_save">保存</button>
+          </div>
+        </div>
+      `;
+      enrichedContent.appendChild(container);
+      const closeForm = () => container.remove();
+      container.querySelector('#ee_cancel').onclick = closeForm;
+      container.querySelector('#ee_save').onclick = () => {
+        const core_cn = container.querySelector('#ee_core_cn').value.trim();
+        const core_en = container.querySelector('#ee_core_en').value.trim();
+        const phon = container.querySelector('#ee_ph').value.trim();
+        const usage = container.querySelector('#ee_usage').value.split('\n').map(s => s.trim()).filter(Boolean);
+        const memory = container.querySelector('#ee_memory').value.split('\n').map(s => s.trim()).filter(Boolean);
+        const merged = {
+          ...(data || {}),
+          word,
+          phonetic: phon || (data && data.phonetic) || '',
+          core_meaning: { cn: core_cn, en: core_en },
+          usage_tips: usage,
+          memory_tips: memory
+        };
+        enrichedCustom[word.toLowerCase()] = merged;
+        localStorage.setItem('enrichedCustom', JSON.stringify(enrichedCustom));
+        enrichedMap[word.toLowerCase()] = merged;
+        // 同步基础词库的音标与中文释义
+        const baseObj = getEffectiveWord(word);
+        baseObj.phonetic = phon;
+        if (core_cn) baseObj.meaning_zh = core_cn;
+        custom[word] = { ...baseObj, word, example: baseObj.example || '' };
+        saveLS('customWords', custom);
+        rebuildWords(); renderWords(); updateCounts();
+        markDirty();
+        closeForm();
+        enrichedContent.innerHTML = buildEnrichedHTML(merged, baseObj);
+        const editBtn = document.getElementById('enrichedEditBtn');
+        if (editBtn) editBtn.onclick = () => openEnrichedEdit(word, merged, baseObj);
+      };
+    }
+
+    function buildEnrichedHTML(data, base) {
+      data = data || {};
+      const pos = (data.pos || []).join(', ');
+      const coreCn = data.core_meaning?.cn || '';
+      const coreEn = data.core_meaning?.en || '';
+      const meanings = (data.meanings || []).map(m => {
+        const ex = (m.examples || []).map(ex => `<div class="enriched-item" style="margin-left:10px;color:#555;">${esc(ex.en || '')}${ex.cn ? `<br><span style="color:#777;">${esc(ex.cn)}</span>` : ''}</div>`).join('');
+        return `<div class="enriched-item"><span class="enriched-subtitle">${esc(m.pos || '')}</span> ${esc(m.en || '')}${m.cn ? `（${esc(m.cn)}）` : ''}${ex ? `<div style="margin-top:4px;">${ex}</div>` : ''}</div>`;
+      }).join('');
+
+      const inflections = data.inflections || {};
+      const inflKeyMap = {
+        noun_plural: '名词复数',
+        verb_3rd_singular: '动词三单',
+        verb_past_simple: '过去式',
+        verb_past_participle: '过去分词',
+        verb_present_participle: '现在分词',
+        adj_comparative: '比较级',
+        adj_superlative: '最高级'
+      };
+      const inflItems = Object.entries(inflections)
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div class="enriched-chip">${esc(inflKeyMap[k] || k)}：${esc(v)}</div>`).join('');
+
+      const renderChips = (title, arr) => renderList(title, arr, item => `<span class="enriched-chip">${esc(item.phrase || item)}</span>${item.cn ? `<span style="color:#777;margin-left:4px;">${esc(item.cn)}</span>` : ''}`);
+      const tipsList = (title, arr) => renderList(title, arr, t => `<div class="enriched-item">• ${esc(t)}</div>`);
+      const examplesRaw = renderList('例句', data.example_raw ? [data.example_raw] : [], t => `<div class="enriched-item">${esc(t)}</div>`);
+      const usageTips = tipsList('用法提示', data.usage_tips);
+      const memoryTips = tipsList('记忆技巧', data.memory_tips);
+      const collocations = renderChips('搭配/词组', data.collocations);
+      const phrasal = renderChips('短语动词', data.phrasal_verbs);
+      const fixedPhrases = renderChips('固定搭配', data.fixed_phrases);
+      const synonyms = renderChips('同义词', data.synonyms);
+      const antonyms = renderChips('反义词', data.antonyms);
+
+      const hasDetail = meanings || inflItems || examplesRaw || usageTips || memoryTips || collocations || phrasal || fixedPhrases || synonyms || antonyms;
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:12px;">
+          <div>
+            <div class="enriched-title">${esc(data.word || base.word || '')}</div>
+            <div class="enriched-meta">${esc(data.phonetic || base.phonetic || '')} ${pos ? '· ' + esc(pos) : ''} ${data.length || base.length ? '· 长度 ' + esc(String(data.length || base.length)) : ''}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="enrichedEditBtn" style="background:#0a84ff;color:#fff;border-color:#0a84ff;">编辑</button>
+          </div>
+        </div>
+        ${coreCn || coreEn ? `<div class="enriched-section"><h4>核心释义</h4><div class="enriched-item">${esc(coreCn)}</div><div class="enriched-item" style="color:#555;">${esc(coreEn)}</div></div>` : ''}
+        ${meanings ? `<div class="enriched-section"><h4>详细义项</h4>${meanings}</div>` : ''}
+        ${inflItems ? `<div class="enriched-section"><h4>词形变化</h4>${inflItems}</div>` : ''}
+        ${examplesRaw}
+        ${usageTips}
+        ${memoryTips}
+        ${collocations}
+        ${phrasal}
+        ${fixedPhrases}
+        ${synonyms}
+        ${antonyms}
+        ${hasDetail ? '' : `<div class="enriched-meta">暂无更多扩展信息</div>`}
+      `;
+    }
+
+    function buildSourceTitle(srcWord) {
+      const info = getEnrichedWord(srcWord) || {};
+      const cn = info.core_meaning?.cn || '';
+      return cn ? `${srcWord} · ${cn}` : srcWord;
+    }
+
+    /* 额外工具：随机抽取若干单词加入今日记忆（受当前筛选影响） */
+    function randomPickToMemory(count, alertOnDone = false) {
+      const isPhrase = isPhraseView();
+      const dataset = isPhrase ? phrases : words;
+      const activeMastered = isPhrase ? phraseMastered : mastered;
+      const activeMemory = isPhrase ? phraseMemory : memory;
+      // 基于当前筛选条件选出候选词
+      const q = (searchInput.value || '').toLowerCase();
+      const len = lengthFilter.value;
+      const candidates = dataset.filter(w => {
+        if (activeMastered[w.word] || activeMemory[w.word]) return false;
+        if (q && !(w.word.toLowerCase().includes(q) || (w.meaning_zh && w.meaning_zh.includes(q)))) return false;
+        if (len && String(w.length) !== String(len)) return false;
+        return true;
+      });
+
+      if (!candidates.length) {
+        alert('没有符合当前筛选条件的单词可加入。');
+        return;
+      }
+
+      const pickCount = Math.min(count, candidates.length);
+      const shuffled = shuffle(candidates);
+      for (let i = 0; i < pickCount; i++) {
+        activeMemory[shuffled[i].word] = true;
+      }
+
+      localStorage.setItem(isPhrase ? 'phraseMemory' : 'memoryWords', JSON.stringify(activeMemory));
+      updateCounts();
+      if (currentView === 'memory' || currentView === 'phrase-memory') renderWords();
+      markDirty();
+
+      if (alertOnDone) alert(`已随机加入 ${pickCount} 个${isPhrase ? '短语' : '单词'}到今日记忆。`);
+    }
+
+    /* 绑定 UI 事件 */
+    function bindUIEvents() {
+      searchInput.addEventListener('input', () => { randomized = false; renderWords(); });
+      lengthFilter.addEventListener('change', () => { randomized = false; renderWords(); });
+    }
+
+    // ===== 悬浮 AI 造句按钮点击逻辑：延后绑定，确保 DOM 加载完成 =====
+  </script>
+  <script>
+    // 🎓 AI 助教逻辑
+    window.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('');
+      const chat = document.getElementById('Chat');
+      const mask = document.getElementById('Mask');
+      const closeBtn = document.getElementById('closeAiTutorBtn');
+      const input = document.getElementById('Input');
+      const sendBtn = document.getElementById('Send');
+      const messages = document.getElementById('Messages');
+
+      function appendMsg(sender, text) {
+        const div = document.createElement('div');
+        div.style.alignSelf = sender === 'ai' ? 'flex-start' : 'flex-end';
+        div.style.background = sender === 'ai' ? '#f1f1f1' : '#007aff';
+        div.style.color = sender === 'ai' ? '#000' : '#fff';
+        div.style.padding = '8px 12px';
+        div.style.borderRadius = '12px';
+        div.style.maxWidth = '80%';
+        div.style.wordBreak = 'break-word';
+        div.innerHTML = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      async function sendToAI(prompt) {
+        appendMsg('user', prompt);
+        appendMsg('ai', '⌛ 正在思考...');
+        try {
+          const res = await fetch('./userdata/doubao_ai.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: prompt, mode: 'chatTutor' })
+          });
+          const data = await res.json();
+          messages.lastChild.textContent = data.reply || data.example || '🤔 暂无回答';
+        } catch (e) {
+          messages.lastChild.textContent = '⚠️ 网络异常或服务器错误';
+        }
+      }
+
+      // 点击按钮：判断是否有选中单词
+      btn.addEventListener('click', () => {
+        const selection = window.getSelection().toString().trim();
+        if (selection) {
+          // 有选中单词：自动生成句子
+          chat.style.display = mask.style.display = 'block';
+          appendMsg('user', `请帮我用 "${selection}" 造一个简单例句`);
+          sendToAI(`请帮我用 "${selection}" 造一个简单英文句子，并附带中文翻译。`);
+        } else {
+          // 无选中：打开聊天窗口
+          chat.style.display = mask.style.display = 'block';
+          if (messages.childNodes.length === 0) {
+            appendMsg('ai', '你好！我是你的英语助教，可以帮你造句、记单词、讲解发音。');
+          }
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        chat.style.display = mask.style.display = 'none';
+      });
+      mask.addEventListener('click', () => {
+        chat.style.display = mask.style.display = 'none';
+      });
+      sendBtn.addEventListener('click', () => {
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        sendToAI(text);
+      });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') sendBtn.click();
+      });
+    });
+  </script>
+  <style>
+    /* 短语分组卡片 */
+    .phrase-group {
+      margin: 12px auto;
+      padding: 12px;
+      max-width: 1200px;
+      background: #f9faff;
+      border: 1px solid #eef2ff;
+      border-radius: 16px;
+      box-sizing: border-box;
+    }
+
+    .phrase-group h3 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0a3b80;
+      letter-spacing: -0.01em;
+    }
+
+    .phrase-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .phrase-items .word-card {
+      flex: 0 0 320px;
+      min-width: 320px;
+      max-width: 340px;
+    }
+
+    .phrase-group .group-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phrase-group .group-actions .btn {
+      background: #ffecec;
+      border-color: #ffc1c1;
+      color: #c0392b;
+      font-weight: 600;
+    }
+  </style>
+</body>
+
+</html>

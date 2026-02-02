@@ -1,0 +1,1 @@
+{"example":"I'll have a coke with my burger, please.","translation":"请给我来一杯可乐配汉堡。"}

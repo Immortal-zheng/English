@@ -1,0 +1,219 @@
+[
+  {
+    "word": "arm",
+    "phonetic": "英式 /ɑːm/，美式 /ɑːrm/",
+    "meaning_zh": "n & v\tn.臂,支架;武器,武力v.以…装备,武装起来",
+    "example": "She held the baby gently in her arm.（她轻轻地把婴儿抱在怀里。）",
+    "length": 3
+  },
+  {
+    "word": "back",
+    "phonetic": "/bæk/",
+    "meaning_zh": "ad, a & n\tad.回（原处）；向后a.后面的n.后部；背",
+    "example": "Can you give me my pen back?（你能把我的笔还给我吗？）",
+    "length": 4
+  },
+  {
+    "word": "belly",
+    "phonetic": "/ˈbeli/",
+    "meaning_zh": "n.肚子，腹部;（物体的）圆形或凸起部份;胃口，食欲;腹部…形的;",
+    "example": "She patted her belly and laughed.（她拍了拍肚子笑了起来。）",
+    "length": 5
+  },
+  {
+    "word": "blood",
+    "phonetic": "/blʌd/",
+    "meaning_zh": "n.血，血液",
+    "example": "She donated blood to help the patient.（她献血帮助那位病人。）",
+    "length": 5
+  },
+  {
+    "word": "body",
+    "phonetic": "英式 /ˈbɒdi/，美式 /ˈbɑːdi/",
+    "meaning_zh": "n.身体",
+    "example": "She takes exercise every day to keep her body strong.（她每天锻炼以保持身体强壮。）",
+    "length": 4
+  },
+  {
+    "word": "bone",
+    "phonetic": "英式：/bəʊn/；美式：/boʊn/",
+    "meaning_zh": "n.骨头，骨质（复数bones骨骼；骨骸）",
+    "example": "She broke her arm bone while playing basketball.",
+    "length": 4
+  },
+  {
+    "word": "brain",
+    "phonetic": "英式：/breɪn/，美式：/breɪn/",
+    "meaning_zh": "n.脑（子）",
+    "example": "She used her brain to solve the problem.（她用脑子解决了这个问题。）",
+    "length": 5
+  },
+  {
+    "word": "chest",
+    "phonetic": "/tʃest/",
+    "meaning_zh": "n.箱子；盒子；胸部",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "ear",
+    "phonetic": "英式：/ɪə(r)/，美式：/ɪr/",
+    "meaning_zh": "n.耳朵.耳状物；听力，听觉",
+    "example": "",
+    "length": 3
+  },
+  {
+    "word": "eye",
+    "phonetic": "/aɪ/",
+    "meaning_zh": "n.眼睛",
+    "example": "Her eyes are blue.（她的眼睛是蓝色的。）",
+    "length": 3
+  },
+  {
+    "word": "face",
+    "phonetic": "/feɪs/",
+    "meaning_zh": "n & v\tn.脸vt.面向；面对",
+    "example": "She has a round face.（她有一张圆圆的脸。）",
+    "length": 4
+  },
+  {
+    "word": "finger",
+    "phonetic": "英式 /ˈfɪŋɡə(r)/，美式 /ˈfɪŋɡər/",
+    "meaning_zh": "n.手指",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "fingernail",
+    "phonetic": "/ˈfɪŋɡəneɪl/（英式）；/ˈfɪŋɡərneɪl/（美式）",
+    "meaning_zh": "n.指甲",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "foot",
+    "phonetic": "",
+    "meaning_zh": "n.足，脚；英尺",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "hair",
+    "phonetic": "英式：/heə(r)/，美式：/her/",
+    "meaning_zh": "n.头发",
+    "example": "She has long curly hair.（她有一头长长的卷发。）",
+    "length": 4
+  },
+  {
+    "word": "hand",
+    "phonetic": "英式：/hænd/，美式：/hænd/",
+    "meaning_zh": "n & v\tn.手；指针v.递；给；交付交上；交进",
+    "example": "She held my hand tightly.（她紧紧握住我的手。）",
+    "length": 4
+  },
+  {
+    "word": "head",
+    "phonetic": "/hed/",
+    "meaning_zh": "n & v\tn.头；头脑；首脑；源头；标题a.头部的；主要的；v.率领；加标题；出发",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "heart",
+    "phonetic": "/hɑːt/",
+    "meaning_zh": "n.心.心脏,纸牌中的红桃",
+    "example": "My heart is full of joy.（我的心里充满了喜悦。）",
+    "length": 5
+  },
+  {
+    "word": "knee",
+    "phonetic": "/niː/",
+    "meaning_zh": "n.膝盖",
+    "example": "My knee hurts after running.",
+    "length": 4
+  },
+  {
+    "word": "leg",
+    "phonetic": "/leɡ/",
+    "meaning_zh": "n.腿；腿脚；支柱",
+    "example": "She hurt her leg while running yesterday.（她昨天跑步时伤到了腿。）",
+    "length": 3
+  },
+  {
+    "word": "lung",
+    "phonetic": "/lʌŋ/",
+    "meaning_zh": "n.肺；肺脏",
+    "example": "Smoking is harmful to your lungs.",
+    "length": 4
+  },
+  {
+    "word": "mouth",
+    "phonetic": "/maʊθ/",
+    "meaning_zh": "n.嘴，口",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "nail",
+    "phonetic": "/neɪl/",
+    "meaning_zh": "n.钉，钉子",
+    "example": "She hammered a nail into the wall to hang the picture.",
+    "length": 4
+  },
+  {
+    "word": "neck",
+    "phonetic": "/nek/",
+    "meaning_zh": "n.颈，脖子",
+    "example": "She wore a silver necklace around her neck.",
+    "length": 4
+  },
+  {
+    "word": "nose",
+    "phonetic": "英式：/nəʊz/，美式：/noʊz/",
+    "meaning_zh": "n.鼻",
+    "example": "My nose is cold in winter.",
+    "length": 4
+  },
+  {
+    "word": "shoulder",
+    "phonetic": "英式：/ˈʃəʊldə(r)/，美式：/ˈʃoʊldər/",
+    "meaning_zh": "n.肩膀,(道路的)路肩",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "skin",
+    "phonetic": "英式：/skɪn/，美式：/skɪn/",
+    "meaning_zh": "n.皮，皮肤；兽皮",
+    "example": "His skin turned red after being in the sun.",
+    "length": 4
+  },
+  {
+    "word": "stomach",
+    "phonetic": "/ˈstʌmək/",
+    "meaning_zh": "n.胃，胃部",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "throat",
+    "phonetic": "英式：/θrəʊt/，美式：/θroʊt/",
+    "meaning_zh": "n.喉咙",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "tooth",
+    "phonetic": "/tuːθ/",
+    "meaning_zh": "n.牙齿",
+    "example": "I brush my teeth twice a day.",
+    "length": 5
+  },
+  {
+    "word": "waist",
+    "phonetic": "/weɪst/",
+    "meaning_zh": "n.腰，腰部，腰围",
+    "example": "",
+    "length": 5
+  }
+]

@@ -1,0 +1,695 @@
+[
+  {
+    "word": "admire",
+    "phonetic": "/ədˈmaɪə(r)/ (英式)；/ədˈmaɪər/ (美式)",
+    "meaning_zh": "v.钦佩；羡慕",
+    "example": "I admire her courage.（我钦佩她的勇气。）",
+    "length": 6
+  },
+  {
+    "word": "adore",
+    "phonetic": "/əˈdɔː(r)/",
+    "meaning_zh": "v.（不用于进行时）热爱，爱慕某人",
+    "example": "I adore my little sister because she always makes me laugh.（我非常喜欢我的小妹妹，因为她总是能逗我笑。）",
+    "length": 5
+  },
+  {
+    "word": "affection",
+    "phonetic": "/əˈfekʃn/",
+    "meaning_zh": "n.喜爱，钟爱",
+    "example": "She has a deep affection for her childhood friend.（她对儿时的朋友怀有深厚的感情。）",
+    "length": 9
+  },
+  {
+    "word": "afraid",
+    "phonetic": "/əˈfreɪd/",
+    "meaning_zh": "a.害怕的；担心",
+    "example": "She is afraid of dogs.（她害怕狗。）",
+    "length": 6
+  },
+  {
+    "word": "allergic",
+    "phonetic": "英式：/əˈlɜːdʒɪk/，美式：/əˈlɜːrdʒɪk/",
+    "meaning_zh": "a.过敏的，厌恶",
+    "example": "I'm allergic to cat hair.（我对猫毛过敏。）",
+    "length": 8
+  },
+  {
+    "word": "amateur",
+    "phonetic": "英式：/ˈæmətə(r)/，美式：/ˈæmətʃər/",
+    "meaning_zh": "a.业余爱好的",
+    "example": "She is an amateur painter who enjoys creating art in her free time.（她是一名业余画家，喜欢在空闲时间创作艺术作品。）",
+    "length": 7
+  },
+  {
+    "word": "amaze",
+    "phonetic": "/əˈmeɪz/",
+    "meaning_zh": "v.惊奇，惊叹；震惊",
+    "example": "The magic show amazed the children.（魔术表演让孩子们很惊奇。）",
+    "length": 5
+  },
+  {
+    "word": "amazing",
+    "phonetic": "/əˈmeɪzɪŋ/",
+    "meaning_zh": "a.惊奇,惊叹的;震惊的",
+    "example": "The view from the top of the mountain is amazing.（山顶的景色太令人惊叹了。）",
+    "length": 7
+  },
+  {
+    "word": "amuse",
+    "phonetic": "/əˈmjuːz/",
+    "meaning_zh": "vt.（使人）快乐，逗乐",
+    "example": "It amuses me to watch the little dogs chase each other in the park.（看小狗们在公园里互相追逐让我觉得很有趣。）",
+    "length": 5
+  },
+  {
+    "word": "anger",
+    "phonetic": "英式 /ˈæŋɡə(r)/，美式 /ˈæŋɡər/",
+    "meaning_zh": "n.怒，愤怒",
+    "example": "His voice rose with anger.（他的声音因愤怒而提高。）",
+    "length": 5
+  },
+  {
+    "word": "angry",
+    "phonetic": "/ˈæŋɡri/",
+    "meaning_zh": "a.生气的，愤怒的",
+    "example": "My mom gets angry when I forget to do my homework.（我忘记做作业时，妈妈会生气。）",
+    "length": 5
+  },
+  {
+    "word": "anxiety",
+    "phonetic": "/æŋˈzaɪəti/",
+    "meaning_zh": "n.担忧，焦虑",
+    "example": "She felt a wave of anxiety before her exam.（考试前她感到一阵焦虑。）",
+    "length": 7
+  },
+  {
+    "word": "apologize",
+    "phonetic": "英式：/əˈpɒlədʒaɪz/，美式：/əˈpɑːlədʒaɪz/",
+    "meaning_zh": "vi.道歉，谢罪",
+    "example": "I want to apologize for being late to the meeting.（我想为开会迟到道歉。）",
+    "length": 9
+  },
+  {
+    "word": "apology",
+    "phonetic": "英式 /əˈpɒlədʒi/，美式 /əˈpɑːlədʒi/",
+    "meaning_zh": "n.道歉；歉意",
+    "example": "I owe you an apology for being late.（我因为迟到向你道歉。）",
+    "length": 7
+  },
+  {
+    "word": "appreciate",
+    "phonetic": "/əˈpriːʃieɪt/",
+    "meaning_zh": "v.欣赏；感激",
+    "example": "I really appreciate your help.（我非常感谢你的帮助。）",
+    "length": 10
+  },
+  {
+    "word": "ashamed",
+    "phonetic": "/əˈʃeɪmd/",
+    "meaning_zh": "a.惭愧；害臊",
+    "example": "I feel ashamed of my mistake.（我为我的错误感到羞愧。）",
+    "length": 7
+  },
+  {
+    "word": "astonish",
+    "phonetic": "/əˈstɒnɪʃ/ (UK), /əˈstɑːnɪʃ/ (US)",
+    "meaning_zh": "vt.使惊讶",
+    "example": "The news will astonish you.（这个消息会让你大吃一惊。）",
+    "length": 8
+  },
+  {
+    "word": "attraction",
+    "phonetic": "/əˈtrækʃn/",
+    "meaning_zh": "n.吸引，爱慕",
+    "example": "The Eiffel Tower is a major tourist attraction in Paris.（埃菲尔铁塔是巴黎的一个主要旅游景点。）",
+    "length": 10
+  },
+  {
+    "word": "awful",
+    "phonetic": "英式：/ˈɔːfl/，美式：/ˈɔːfəl/",
+    "meaning_zh": "a.很坏的，极讨厌的",
+    "example": "The weather today is awful.（今天的天气糟透了。）",
+    "length": 5
+  },
+  {
+    "word": "awkward",
+    "phonetic": "英式：/ˈɔːkwəd/，美式：/ˈɔːkwərd/",
+    "meaning_zh": "a.令人尴尬,使人难堪的",
+    "example": "I felt awkward when I forgot her name at the party.（我在派对上忘了她的名字，感到很尴尬。）",
+    "length": 7
+  },
+  {
+    "word": "bitter",
+    "phonetic": "英式：/ˈbɪtə(r)/，美式：/ˈbɪtər/",
+    "meaning_zh": "a.有苦味的；痛苦的，难过的；严酷的",
+    "example": "The coffee is too bitter for me.（这咖啡对我来说太苦了。）",
+    "length": 6
+  },
+  {
+    "word": "blue",
+    "phonetic": "英式：/bluː/，美式：/bluː/",
+    "meaning_zh": "n & a\tn.蓝色a.蓝色的a.悲伤的；沮丧的",
+    "example": "The sky is blue today.（今天天空是蓝色的。）",
+    "length": 4
+  },
+  {
+    "word": "boycott",
+    "phonetic": "英式：/ˈbɔɪkɒt/，美式：/ˈbɔɪkɑːt/",
+    "meaning_zh": "vt.联合抵制;抵制;（货物等）拒绝参加;",
+    "example": "We decided to boycott the store because of its unfair pricing.（由于这家商店定价不公，我们决定抵制它。）",
+    "length": 7
+  },
+  {
+    "word": "content",
+    "phonetic": "英式 /ˈkɒntent/，美式 /ˈkɑːntent/",
+    "meaning_zh": "a.甘愿的,满意的",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "dear",
+    "phonetic": "英式：/dɪə(r)/，美式：/dɪr/",
+    "meaning_zh": "a.亲爱的；贵的",
+    "example": "She is a dear friend of mine.（她是我的一位好朋友。）",
+    "length": 4
+  },
+  {
+    "word": "delight",
+    "phonetic": "/dɪˈlaɪt/",
+    "meaning_zh": "n.快乐；乐事",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "delighted",
+    "phonetic": "/dɪˈlaɪtɪd/",
+    "meaning_zh": "a.高兴的，快乐的",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "disappoint",
+    "phonetic": "/ˌdɪsəˈpɔɪnt/",
+    "meaning_zh": "vt.使失望",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "disappointed",
+    "phonetic": "/ˌdɪsəˈpɔɪntɪd/",
+    "meaning_zh": "a.失望的，扫兴的",
+    "example": "",
+    "length": 12
+  },
+  {
+    "word": "disgusting",
+    "phonetic": "/dɪsˈɡʌstɪŋ/",
+    "meaning_zh": "a.令人作呕的;令人厌恶的;;不堪入目;",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "dislike",
+    "phonetic": "/dɪsˈlaɪk/",
+    "meaning_zh": "vt.不喜爱；厌恶",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "disturbing",
+    "phonetic": "英式：/dɪˈstɜːbɪŋ/；美式：/dɪˈstɜːrbɪŋ/",
+    "meaning_zh": "a.令人不安的，引起恐慌的",
+    "example": "",
+    "length": 10
+  },
+  {
+    "word": "embarrass",
+    "phonetic": "/ɪmˈbærəs/",
+    "meaning_zh": "v.使窘迫，尴尬",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "enjoy",
+    "phonetic": "/ɪnˈdʒɔɪ/",
+    "meaning_zh": "vt.欣赏；享受乐趣；喜欢",
+    "example": "I enjoy listening to music.（我喜欢听音乐。）",
+    "length": 5
+  },
+  {
+    "word": "enjoyable",
+    "phonetic": "/ɪnˈdʒɔɪəbl/",
+    "meaning_zh": "a.愉快的；有趣的",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "envy",
+    "phonetic": "/ˈenvi/",
+    "meaning_zh": "v & n\tvt.&n.忌妒；羡慕",
+    "example": "I envy your ability to speak three languages fluently.",
+    "length": 4
+  },
+  {
+    "word": "excite",
+    "phonetic": "/ɪkˈsaɪt/",
+    "meaning_zh": "vt.使兴奋，使激动",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "favourite",
+    "phonetic": "",
+    "meaning_zh": "a & n\ta.喜爱的n.特别喜爱的人（或物）",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "fear",
+    "phonetic": "英 /fɪə(r)/；美 /fɪr/",
+    "meaning_zh": "n.害怕；恐惧；担忧",
+    "example": "I fear I'll be late for the meeting.",
+    "length": 4
+  },
+  {
+    "word": "fond",
+    "phonetic": "英式/fɒnd/，美式/fɑːnd/",
+    "meaning_zh": "a.喜爱的，爱好的",
+    "example": "She is fond of reading classic novels.",
+    "length": 4
+  },
+  {
+    "word": "gay",
+    "phonetic": "/ɡeɪ/",
+    "meaning_zh": "a.同性恋的;快乐的，愉快的;艳丽的，华丽的;放荡的，无法无天的",
+    "example": "He is open about being gay.（他对自己是同性恋这件事很坦诚。）",
+    "length": 3
+  },
+  {
+    "word": "glad",
+    "phonetic": "/ɡlæd/",
+    "meaning_zh": "a.高兴的；乐意的",
+    "example": "I'm glad to hear that you passed the exam.",
+    "length": 4
+  },
+  {
+    "word": "glory",
+    "phonetic": "英式 /ˈɡlɔːri/，美式 /ˈɡlɔːri/ 或 /ˈɡlori/",
+    "meaning_zh": "n.巨大的光荣;荣誉;赞美",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "grateful",
+    "phonetic": "英式：/ˈɡreɪtfəl/，美式：/ˈɡreɪtfəl/",
+    "meaning_zh": "a.感激的，感谢的",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "happiness",
+    "phonetic": "/ˈhæpinəs/",
+    "meaning_zh": "n.幸福，愉快",
+    "example": "",
+    "length": 9
+  },
+  {
+    "word": "happy",
+    "phonetic": "/ˈhæpi/",
+    "meaning_zh": "a.幸福；快乐的，高兴的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "hate",
+    "phonetic": "/heɪt/",
+    "meaning_zh": "v & n\tvt.&n.恨，讨厌",
+    "example": "I hate getting up early in the morning.（我讨厌早上早起。）",
+    "length": 4
+  },
+  {
+    "word": "hobby",
+    "phonetic": "英式：/ˈhɒbi/；美式：/ˈhɑːbi/",
+    "meaning_zh": "n.业余爱好，嗜好",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "horrible",
+    "phonetic": "英式：/ˈhɒrəbl/，美式：/ˈhɔːrəbl/",
+    "meaning_zh": "a.令人恐惧；恐怖的",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "howl",
+    "phonetic": "/haʊl/",
+    "meaning_zh": "vt.哀号，吼叫;vi.嚎叫，咆哮;哀嚎;<俚>开心地狂笑;<俚>狂欢;",
+    "example": "The wolves howled at the full moon.",
+    "length": 4
+  },
+  {
+    "word": "joy",
+    "phonetic": "/dʒɔɪ/",
+    "meaning_zh": "n.欢乐，高兴，乐趣",
+    "example": "Her smile filled the room with joy.（她的微笑让整个房间充满了欢乐。）",
+    "length": 3
+  },
+  {
+    "word": "like",
+    "phonetic": "/laɪk/",
+    "meaning_zh": "v & prep.像，跟…一样vt.喜欢，喜爱",
+    "example": "I like drinking coffee in the morning.（我喜欢在早上喝咖啡。）",
+    "length": 4
+  },
+  {
+    "word": "lively",
+    "phonetic": "/ˈlaɪvli/",
+    "meaning_zh": "a.活泼的;充满生气的",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "love",
+    "phonetic": "/lʌv/",
+    "meaning_zh": "n.&vt.爱；热爱;很喜欢",
+    "example": "I love spending time with my family.（我爱和家人共度时光。）",
+    "length": 4
+  },
+  {
+    "word": "lovely",
+    "phonetic": "/ˈlʌvli/",
+    "meaning_zh": "a.美好的，可爱的",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "mad",
+    "phonetic": "/mæd/",
+    "meaning_zh": "a.发疯的；生气的",
+    "example": "",
+    "length": 3
+  },
+  {
+    "word": "merry",
+    "phonetic": "/ˈmeri/",
+    "meaning_zh": "a.高兴的，愉快的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "musical",
+    "phonetic": "/ˈmjuːzɪkl/",
+    "meaning_zh": "a & n\ta.音乐的，爱好音乐的n.音乐片",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "nervous",
+    "phonetic": "英式：/ˈnɜːvəs/，美式：/ˈnɜːrvəs/",
+    "meaning_zh": "a.紧张不安的",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "nice",
+    "phonetic": "/naɪs/",
+    "meaning_zh": "a.令人愉快;好的漂亮的",
+    "example": "It's nice to meet you.（很高兴见到你。）",
+    "length": 4
+  },
+  {
+    "word": "no",
+    "phonetic": "/nəʊ/",
+    "meaning_zh": "int.不；没有；不是；（对某人所说的话感到惊讶）不, 不要",
+    "example": "She said no to the invitation.（她拒绝了邀请。）",
+    "length": 2
+  },
+  {
+    "word": "oh",
+    "phonetic": "/əʊ/",
+    "meaning_zh": "int.哦；(表示惊奇、恐惧、高兴等)啊；嗯；(表示领悟)唔；(用以引起注意)喂",
+    "example": "Oh, I see what you mean now.（哦，我现在明白你的意思了。）",
+    "length": 2
+  },
+  {
+    "word": "outgoing",
+    "phonetic": "/ˈaʊtɡəʊɪŋ/",
+    "meaning_zh": "a.爱交际的,外向的",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "pest",
+    "phonetic": "/pest/",
+    "meaning_zh": "n.讨厌的人或事;有害动植物;瘟疫",
+    "example": "Garden pests like aphids can damage crops.",
+    "length": 4
+  },
+  {
+    "word": "pet",
+    "phonetic": "/pet/",
+    "meaning_zh": "n.宠物，爱畜",
+    "example": "My cat is my favorite pet.",
+    "length": 3
+  },
+  {
+    "word": "pleasant",
+    "phonetic": "/ˈpleznt/",
+    "meaning_zh": "a.令人愉快的，舒适的",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "please",
+    "phonetic": "英式：/pliːz/，美式：/pliːz/",
+    "meaning_zh": "v.请,使人高兴,使人满意",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "pleased",
+    "phonetic": "英式 /pliːzd/，美式 /pliːzd/",
+    "meaning_zh": "a.高兴的",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "pleasure",
+    "phonetic": "/ˈpleʒə(r)/",
+    "meaning_zh": "n.高兴，愉快",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "praise",
+    "phonetic": "英式：/preɪz/，美式：/preɪz/",
+    "meaning_zh": "n.&vt.赞扬，表扬",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "prefer",
+    "phonetic": "英式：/prɪˈfɜː(r)/，美式：/prɪˈfɜːr/",
+    "meaning_zh": "vt.宁愿（选择）,更喜欢",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "pride",
+    "phonetic": "/praɪd/",
+    "meaning_zh": "n.自豪，骄傲",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "proud",
+    "phonetic": "",
+    "meaning_zh": "a.自豪的；骄傲的",
+    "example": "I'm proud of my daughter's achievements.",
+    "length": 5
+  },
+  {
+    "word": "refuse",
+    "phonetic": "/rɪˈfjuːz/",
+    "meaning_zh": "vi.拒绝，不愿",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "regret",
+    "phonetic": "/rɪˈɡret/",
+    "meaning_zh": "n.&vt.可惜,遗憾;痛惜;哀悼",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "reject",
+    "phonetic": "英式：/rɪˈdʒekt/，美式：/rɪˈdʒekt/",
+    "meaning_zh": "v.拒绝",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "sad",
+    "phonetic": "/sæd/",
+    "meaning_zh": "a.（使人）悲伤的",
+    "example": "I feel sad when I think about the old days.（当我想起过去的日子时，我会感到难过。）",
+    "length": 3
+  },
+  {
+    "word": "satisfaction",
+    "phonetic": "/ˌsætɪsˈfækʃn/",
+    "meaning_zh": "n.满意",
+    "example": "",
+    "length": 12
+  },
+  {
+    "word": "satisfy",
+    "phonetic": "/ˈsætɪsfaɪ/",
+    "meaning_zh": "vt.满足，使满意",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "scare",
+    "phonetic": "英式：/skeə(r)/，美式：/sker/",
+    "meaning_zh": "v.使害怕，使恐惧",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "shame",
+    "phonetic": "/ʃeɪm/",
+    "meaning_zh": "n.遗憾的事；羞愧",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "shock",
+    "phonetic": "英式 /ʃɒk/，美式 /ʃɑːk/",
+    "meaning_zh": "vt.使震惊",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "sorrow",
+    "phonetic": "英式：/ˈsɒrəʊ/；美式：/ˈsɑːroʊ/",
+    "meaning_zh": "n.悲伤，悲痛",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "sorry",
+    "phonetic": "英式：/ˈsɒri/，美式：/ˈsɔːri/",
+    "meaning_zh": "a.对不起,抱歉;难过的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "sweet",
+    "phonetic": "/swiːt/",
+    "meaning_zh": "n & a\tn.甜食;蜜饯;甜点;糖果;芳香a.甜的;新鲜的;可爱的;亲切的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "tease",
+    "phonetic": "/tiːz/",
+    "meaning_zh": "v.取笑，戏弄，寻开心",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "tense",
+    "phonetic": "/tens/",
+    "meaning_zh": "a.心烦意乱的，紧张的",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "tension",
+    "phonetic": "/ˈtenʃn/",
+    "meaning_zh": "n.紧张局势，矛盾",
+    "example": "",
+    "length": 7
+  },
+  {
+    "word": "terror",
+    "phonetic": "/ˈterə(r)/",
+    "meaning_zh": "n.恐惧，惊恐",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "thank",
+    "phonetic": "英 /θæŋk/；美 /θæŋk/",
+    "meaning_zh": "v & n\tvt.感谢，致谢，道谢n.（复）感谢，谢意",
+    "example": "",
+    "length": 5
+  },
+  {
+    "word": "thankful",
+    "phonetic": "/ˈθæŋkfəl/",
+    "meaning_zh": "a.感谢的，感激的",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "thrill",
+    "phonetic": "/θrɪl/",
+    "meaning_zh": "n.&v.兴奋，激动",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "thriller",
+    "phonetic": "/ˈθrɪlə(r)/",
+    "meaning_zh": "n.恐怖小说;使人毛骨悚然的东西;令人感到兴奋的事;（电影）惊悚片",
+    "example": "",
+    "length": 8
+  },
+  {
+    "word": "troublesome",
+    "phonetic": "/ˈtrʌblsəm/",
+    "meaning_zh": "a.令人烦恼,讨厌",
+    "example": "",
+    "length": 11
+  },
+  {
+    "word": "unrest",
+    "phonetic": "/ʌnˈrest/",
+    "meaning_zh": "n.骚乱;风潮;动荡，不安定;乱腾",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "weep",
+    "phonetic": "/wiːp/",
+    "meaning_zh": "vt.流泪;（通常因悲伤）哭泣;悲哀;哀悼;vi.（伤口）流血，渗出水汽;",
+    "example": "She began to weep when she heard the sad news.",
+    "length": 4
+  },
+  {
+    "word": "well",
+    "phonetic": "",
+    "meaning_zh": "ad.好,令人满意地a.好的,健康的\nint.好吧,那么,哎呀\nn.井",
+    "example": "",
+    "length": 4
+  },
+  {
+    "word": "wonder",
+    "phonetic": "英式：/ˈwʌndə(r)/，美式：/ˈwʌndər/",
+    "meaning_zh": "v & n\tv.对…疑惑，感到惊奇,想知道n.惊讶,惊叹;奇迹",
+    "example": "",
+    "length": 6
+  },
+  {
+    "word": "worried",
+    "phonetic": "/ˈwʌrid/",
+    "meaning_zh": "a.担心的，烦恼的",
+    "example": "",
+    "length": 7
+  }
+]

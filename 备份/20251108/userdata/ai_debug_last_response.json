@@ -1,0 +1,35 @@
+{
+    "ok": true,
+    "http": 200,
+    "obj": {
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "{\"mnemonic\":\"想象朋友模仿爷爷的语气撒娇：'爷特（yet）没吃完糖呢！'——用谐音'爷特'记住yet表示'还、仍然'的意思，画面又萌又好记～\"}",
+                    "reasoning_content": "\n用户让我给英语单词\"yet\"生成一个幽默轻松有画面感的中文记忆技巧，而且要严格返回指定的JSON格式。首先，我得想\"yet\"的发音，和中文里的什么字谐音呢？\"yet\"发音类似\"耶特\"？或者更接近\"爷特\"？不对，再想想，\"yet\"的音标是\/jet\/，中文谐音可能像\"叶特\"？或者换个角度，联想它的意思：还，仍然，但是。\n\n要幽默有画面感，得编个小故事或者场景。比如，想象一个场景：爷爷（爷）特别（特）固执，别人问他\"吃饭了吗？\"，他说\"还没呢！\"（yet的意思是还）。或者，比如：你约朋友去玩，朋友说\"我yet没写完作业\"——谐音\"爷特\"，想象朋友模仿爷爷的语气说\"爷特（yet）没做完呢！\"这样既有谐音，又有画面感，还幽默。\n\n然后按照要求，把这个记忆技巧写成mnemonic的值，放在JSON里。注意不要有多余的字段，严格按照格式来。比如：{\"mnemonic\":\"想象朋友模仿爷爷的语气说：'爷特（yet）没做完作业呢！'——用谐音'爷特'记住yet表示'还、仍然'的意思，画面感拉满～\"}这样应该可以，既幽默，又有画面感，用了谐音联想。",
+                    "role": "assistant"
+                }
+            }
+        ],
+        "created": 1762616722,
+        "id": "0217626167140969b45e4f03d1ded75da6145fcabce48389c33d4",
+        "model": "doubao-seed-1-6-251015",
+        "service_tier": "default",
+        "object": "chat.completion",
+        "usage": {
+            "completion_tokens": 369,
+            "prompt_tokens": 119,
+            "total_tokens": 488,
+            "prompt_tokens_details": {
+                "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+                "reasoning_tokens": 319
+            }
+        }
+    },
+    "content": "{\"mnemonic\":\"想象朋友模仿爷爷的语气撒娇：'爷特（yet）没吃完糖呢！'——用谐音'爷特'记住yet表示'还、仍然'的意思，画面又萌又好记～\"}"
+}
