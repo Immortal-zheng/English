@@ -5,7 +5,15 @@
 *.bak
 *.bak2
 *.bak3
+*.xlsx
 *_tagged.json
-userdata/
 备份/
 教材/
+userdata/.ark_api_key
+userdata/ai_cache/
+userdata/ai_chat_history.json
+userdata/ai_debug_*.txt
+userdata/ai_debug_*.json
+userdata/test.txt
+userdata/test_env.php
+userdata/ai_log.txt
