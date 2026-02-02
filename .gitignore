@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+*.py
+*.bat
+*.bak
+*.bak2
+*.bak3
+*_tagged.json
+userdata/
+备份/
+教材/
